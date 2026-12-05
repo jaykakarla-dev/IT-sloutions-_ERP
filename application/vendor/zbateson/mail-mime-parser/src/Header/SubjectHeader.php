@@ -4,25 +4,37 @@
  *
  * @license http://opensource.org/licenses/bsd-license.php BSD
  */
+
 namespace ZBateson\MailMimeParser\Header;
 
-use ZBateson\MailMimeParser\Header\Consumer\ConsumerService;
+use Psr\Log\LoggerInterface;
+use ZBateson\MailMimeParser\Header\Consumer\SubjectConsumerService;
+use ZBateson\MailMimeParser\MailMimeParser;
 
 /**
- * Reads the header using a SubjectConsumer.
+ * Reads a subject header.
+ *
+ * The subject header is unique in that it doesn't include comments or quoted
+ * parts.
  *
  * @author Zaahid Bateson
  */
 class SubjectHeader extends AbstractHeader
 {
-    /**
-     * Returns a SubjectConsumer.
-     * 
-     * @param ConsumerService $consumerService
-     * @return \ZBateson\MailMimeParser\Header\Consumer\AbstractConsumer
-     */
-    protected function getConsumer(ConsumerService $consumerService)
-    {
-        return $consumerService->getSubjectConsumer();
+    public function __construct(
+        string $name,
+        string $value,
+        ?LoggerInterface $logger = null,
+        ?SubjectConsumerService $consumerService = null,
+        ?int $maxTokenCount = null
+    ) {
+        $di = MailMimeParser::getGlobalContainer();
+        parent::__construct(
+            $logger ?? $di->get(LoggerInterface::class),
+            $consumerService ?? $di->get(SubjectConsumerService::class),
+            $name,
+            $value,
+            $maxTokenCount
+        );
     }
 }

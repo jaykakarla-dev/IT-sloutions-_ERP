@@ -4,61 +4,101 @@
  *
  * @license http://opensource.org/licenses/bsd-license.php BSD
  */
+
 namespace ZBateson\MailMimeParser\Stream;
 
 use GuzzleHttp\Psr7;
 use GuzzleHttp\Psr7\AppendStream;
-use GuzzleHttp\Psr7\StreamDecoratorTrait;
 use Psr\Http\Message\StreamInterface;
+use SplObserver;
+use SplSubject;
+use ZBateson\MailMimeParser\Header\HeaderConsts;
 use ZBateson\MailMimeParser\MailMimeParser;
-use ZBateson\MailMimeParser\Message\Part\MessagePart;
-use ZBateson\MailMimeParser\Message\Part\ParentHeaderPart;
-use ZBateson\MailMimeParser\Stream\StreamFactory;
+use ZBateson\MailMimeParser\Message\IMessagePart;
+use ZBateson\MailMimeParser\Message\IMimePart;
+use ZBateson\MbWrapper\UnsupportedCharsetException;
 
 /**
  * Provides a readable stream for a MessagePart.
  *
  * @author Zaahid Bateson
  */
-class MessagePartStream implements StreamInterface
+class MessagePartStream extends MessagePartStreamDecorator implements SplObserver, StreamInterface
 {
-    use StreamDecoratorTrait;
-
     /**
      * @var StreamFactory For creating needed stream decorators.
      */
-    protected $streamFactory;
+    protected StreamFactory $streamFactory;
 
     /**
-     * @var MessagePart The part to read from.
+     * @var IMessagePart The part to read from.
      */
-    protected $part;
+    protected IMessagePart $part;
 
     /**
-     * Constructor
-     * 
-     * @param StreamFactory $sdf
-     * @param MessagePart $part
+     * @var bool if false, saving a content stream with an unsupported charset
+     *      will be written in the default charset, otherwise the stream will be
+     *      created with the unsupported charset, and an exception will be
+     *      thrown when read from.
      */
-    public function __construct(StreamFactory $sdf, MessagePart $part)
+    protected bool $throwExceptionReadingPartContentFromUnsupportedCharsets;
+
+    /**
+     * @var ?AppendStream
+     */
+    protected ?AppendStream $appendStream = null;
+
+    public function __construct(StreamFactory $sdf, IMessagePart $part, bool $throwExceptionReadingPartContentFromUnsupportedCharsets)
     {
+        parent::__construct($part);
         $this->streamFactory = $sdf;
         $this->part = $part;
+        $this->throwExceptionReadingPartContentFromUnsupportedCharsets = $throwExceptionReadingPartContentFromUnsupportedCharsets;
+        $part->attach($this);
+
+        // unsetting the property forces the first access to go through
+        // __get().
+        unset($this->stream);
+    }
+
+    public function __destruct()
+    {
+        $this->part->detach($this);
+    }
+
+    public function update(SplSubject $subject) : void
+    {
+        if ($this->appendStream !== null) {
+            // unset forces recreation in StreamDecoratorTrait with a call to __get
+            unset($this->stream);
+            $this->appendStream = null;
+        }
     }
 
     /**
      * Attaches and returns a CharsetStream decorator to the passed $stream.
      *
-     * If the current attached MessagePart doesn't specify a charset, $stream is
-     * returned as-is.
-     *
-     * @param StreamInterface $stream
-     * @return StreamInterface
+     * If the current attached IMessagePart doesn't specify a charset, $stream
+     * is returned as-is.
      */
-    private function getCharsetDecoratorForStream(StreamInterface $stream)
+    private function getCharsetDecoratorForStream(StreamInterface $stream) : StreamInterface
     {
         $charset = $this->part->getCharset();
         if (!empty($charset)) {
+            if (!$this->throwExceptionReadingPartContentFromUnsupportedCharsets) {
+                $test = $this->streamFactory->newCharsetStream(
+                    Psr7\Utils::streamFor(),
+                    $charset,
+                    MailMimeParser::DEFAULT_CHARSET
+                );
+                try {
+                    $test->write('t');
+                } catch (UnsupportedCharsetException $e) {
+                    return $stream;
+                } finally {
+                    $test->close();
+                }
+            }
             $stream = $this->streamFactory->newCharsetStream(
                 $stream,
                 $charset,
@@ -67,76 +107,21 @@ class MessagePartStream implements StreamInterface
         }
         return $stream;
     }
-    
-    /**
-     * Attaches and returns a transfer encoding stream decorator to the passed
-     * $stream.
-     *
-     * The attached stream decorator is based on the attached part's returned
-     * value from MessagePart::getContentTransferEncoding, using one of the
-     * following stream decorators as appropriate:
-     *
-     * o QuotedPrintableStream
-     * o Base64Stream
-     * o UUStream
-     *
-     * @param StreamInterface $stream
-     * @return StreamInterface
-     */
-    private function getTransferEncodingDecoratorForStream(StreamInterface $stream)
-    {
-        $encoding = $this->part->getContentTransferEncoding();
-        $decorator = null;
-        switch ($encoding) {
-            case 'quoted-printable':
-                $decorator = $this->streamFactory->newQuotedPrintableStream($stream);
-                break;
-            case 'base64':
-                $decorator = $this->streamFactory->newBase64Stream(
-                    $this->streamFactory->newChunkSplitStream($stream));
-                break;
-            case 'x-uuencode':
-                $decorator = $this->streamFactory->newUUStream($stream);
-                $decorator->setFilename($this->part->getFilename());
-                break;
-            default:
-                return $stream;
-        }
-        return $decorator;
-    }
-
-    /**
-     * Writes out the content portion of the attached mime part to the passed
-     * $stream.
-     *
-     * @param StreamInterface $stream
-     */
-    private function writePartContentTo(StreamInterface $stream)
-    {
-        $contentStream = $this->part->getContentStream();
-        if ($contentStream !== null) {
-            $copyStream = $this->streamFactory->newNonClosingStream($stream);
-            $es = $this->getTransferEncodingDecoratorForStream($copyStream);
-            $cs = $this->getCharsetDecoratorForStream($es);
-            Psr7\Utils::copyToStream($contentStream, $cs);
-            $cs->close();
-        }
-    }
 
     /**
      * Creates an array of streams based on the attached part's mime boundary
      * and child streams.
      *
-     * @param ParentHeaderPart $part passed in because $this->part is declared
-     *        as MessagePart
+     * @param IMimePart $part passed in because $this->part is declared
+     *        as IMessagePart
      * @return StreamInterface[]
      */
-    protected function getBoundaryAndChildStreams(ParentHeaderPart $part)
+    protected function getBoundaryAndChildStreams(IMimePart $part) : array
     {
-        $boundary = $part->getHeaderParameter('Content-Type', 'boundary');
+        $boundary = $part->getHeaderParameter(HeaderConsts::CONTENT_TYPE, 'boundary');
         if ($boundary === null) {
-            return array_map(
-                function ($child) {
+            return \array_map(
+                function($child) {
                     return $child->getStream();
                 },
                 $part->getChildParts()
@@ -151,7 +136,7 @@ class MessagePartStream implements StreamInterface
             $streams[] = $child->getStream();
         }
         $streams[] = Psr7\Utils::streamFor("\r\n--$boundary--\r\n");
-        
+
         return $streams;
     }
 
@@ -161,19 +146,30 @@ class MessagePartStream implements StreamInterface
      *
      * @return StreamInterface[]
      */
-    protected function getStreamsArray()
+    protected function getStreamsArray() : array
     {
-        $content = Psr7\Utils::streamFor();
-        $this->writePartContentTo($content);
-        $content->rewind();
-        $streams = [ $this->streamFactory->newHeaderStream($this->part), $content ];
+        $contentStream = $this->part->getContentStream();
+        if ($contentStream !== null) {
+            // wrapping in a SeekingLimitStream because the underlying
+            // ContentStream could be rewound, etc...
+            $contentStream = $this->streamFactory->newDecoratedCachingStream(
+                $this->streamFactory->newSeekingStream($contentStream),
+                function($stream) {
+                    $es = $this->streamFactory->getTransferEncodingDecoratedStream(
+                        $stream,
+                        $this->part->getContentTransferEncoding(),
+                        $this->part->getFilename()
+                    );
+                    $cs = $this->getCharsetDecoratorForStream($es);
+                    return $cs;
+                }
+            );
+        }
 
-        /**
-         * @var ParentHeaderPart
-         */
-        $part = $this->part;
-        if ($part instanceof ParentHeaderPart && $part->getChildCount()) {
-            $streams = array_merge($streams, $this->getBoundaryAndChildStreams($part));
+        $streams = [$this->streamFactory->newHeaderStream($this->part), $contentStream ?: Psr7\Utils::streamFor()];
+
+        if ($this->part instanceof IMimePart && $this->part->getChildCount() > 0) {
+            $streams = \array_merge($streams, $this->getBoundaryAndChildStreams($this->part));
         }
 
         return $streams;
@@ -181,11 +177,12 @@ class MessagePartStream implements StreamInterface
 
     /**
      * Creates the underlying stream lazily when required.
-     *
-     * @return StreamInterface
      */
-    protected function createStream()
+    protected function createStream() : StreamInterface
     {
-        return new AppendStream($this->getStreamsArray());
+        if ($this->appendStream === null) {
+            $this->appendStream = new AppendStream($this->getStreamsArray());
+        }
+        return $this->appendStream;
     }
 }

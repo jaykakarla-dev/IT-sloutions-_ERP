@@ -4,28 +4,46 @@
  *
  * @license http://opensource.org/licenses/bsd-license.php BSD
  */
+
 namespace ZBateson\MailMimeParser\Header;
 
-use ZBateson\MailMimeParser\Header\Consumer\ConsumerService;
+use Psr\Log\LoggerInterface;
+use ZBateson\MailMimeParser\Header\Consumer\GenericConsumerMimeLiteralPartService;
+use ZBateson\MailMimeParser\MailMimeParser;
 
 /**
- * Reads the header using GenericConsumer.
- * 
- * Header's may contain mime-encoded parts, quoted parts, and comments.
- * GenericConsumer returns a single part value.
+ * Reads a generic header.
+ *
+ * Header's may contain mime-encoded parts, quoted parts, and comments.  The
+ * string value is the combined value of all its parts.
  *
  * @author Zaahid Bateson
  */
 class GenericHeader extends AbstractHeader
 {
-    /**
-     * Returns a GenericConsumer.
-     * 
-     * @param ConsumerService $consumerService
-     * @return \ZBateson\MailMimeParser\Header\Consumer\AbstractConsumer
-     */
-    protected function getConsumer(ConsumerService $consumerService)
+    public function __construct(
+        string $name,
+        string $value,
+        ?LoggerInterface $logger = null,
+        ?GenericConsumerMimeLiteralPartService $consumerService = null,
+        ?int $maxTokenCount = null
+    ) {
+        $di = MailMimeParser::getGlobalContainer();
+        parent::__construct(
+            $logger ?? $di->get(LoggerInterface::class),
+            $consumerService ?? $di->get(DateConsumerService::class),
+            $name,
+            $value,
+            $maxTokenCount
+        );
+        parent::__construct($logger, $consumerService, $name, $value);
+    }
+
+    public function getValue() : ?string
     {
-        return $consumerService->getGenericConsumer();
+        if (!empty($this->parts)) {
+            return \implode('', \array_map(function($p) { return $p->getValue(); }, $this->parts));
+        }
+        return null;
     }
 }

@@ -4,186 +4,173 @@
  *
  * @license http://opensource.org/licenses/bsd-license.php BSD
  */
+
 namespace ZBateson\MailMimeParser\Header\Part;
 
+use Psr\Log\LoggerInterface;
+use ZBateson\MailMimeParser\Header\IHeaderPart;
 use ZBateson\MbWrapper\MbWrapper;
 
 /**
- * Constructs and returns HeaderPart objects.
+ * Constructs and returns IHeaderPart objects.
  *
  * @author Zaahid Bateson
  */
 class HeaderPartFactory
 {
     /**
-     * @var MbWrapper $charsetConverter passed to HeaderPart constructors
-     *      for converting strings in HeaderPart::convertEncoding
+     * @var MbWrapper $charsetConverter passed to IHeaderPart constructors
+     *      for converting strings in IHeaderPart::convertEncoding
      */
-    protected $charsetConverter;
-    
-    /**
-     * Sets up dependencies.
-     * 
-     * @param MbWrapper $charsetConverter
-     */
-    public function __construct(MbWrapper $charsetConverter)
+    protected MbWrapper $charsetConverter;
+
+    protected LoggerInterface $logger;
+
+    public function __construct(LoggerInterface $logger, MbWrapper $charsetConverter)
     {
+        $this->logger = $logger;
         $this->charsetConverter = $charsetConverter;
     }
-    
+
     /**
-     * Creates and returns a default HeaderPart for this factory, allowing
-     * subclass factories for specialized HeaderParts.
-     * 
-     * The default implementation returns a new Token.
-     * 
-     * @param string $value
-     * @return HeaderPart
+     * Creates and returns a default IHeaderPart for this factory, allowing
+     * subclass factories for specialized IHeaderParts.
+     *
+     * The default implementation returns a new Token
      */
-    public function newInstance($value)
+    public function newInstance(string $value) : IHeaderPart
     {
         return $this->newToken($value);
     }
-    
+
     /**
      * Initializes and returns a new Token.
-     * 
-     * @param string $value
-     * @return \ZBateson\MailMimeParser\Header\Part\Token
      */
-    public function newToken($value)
+    public function newToken(string $value, bool $isLiteral = false, bool $preserveSpaces = false) : Token
     {
-        return new Token($this->charsetConverter, $value);
+        return new Token($this->logger, $this->charsetConverter, $value, $isLiteral, $preserveSpaces);
     }
-    
+
     /**
-     * Instantiates and returns a SplitParameterToken with the given name.
-     * 
-     * @param string $name
-     * @return SplitParameterToken
+     * Initializes and returns a new SubjectToken.
      */
-    public function newSplitParameterToken($name)
+    public function newSubjectToken(string $value) : SubjectToken
     {
-        return new SplitParameterToken($this->charsetConverter, $name);
+        return new SubjectToken($this->logger, $this->charsetConverter, $value);
     }
-    
+
     /**
-     * Initializes and returns a new LiteralPart.
-     * 
-     * @param string $value
-     * @return \ZBateson\MailMimeParser\Header\Part\LiteralPart
+     * Initializes and returns a new MimeToken.
      */
-    public function newLiteralPart($value)
+    public function newMimeToken(string $value) : MimeToken
     {
-        return new LiteralPart($this->charsetConverter, $value);
+        return new MimeToken($this->logger, $this->charsetConverter, $value);
     }
-    
+
     /**
-     * Initializes and returns a new MimeLiteralPart.
-     * 
-     * @param string $value
-     * @return \ZBateson\MailMimeParser\Header\Part\MimeLiteralPart
+     * Initializes and returns a new ContainerPart.
+     *
+     * @param HeaderPart[] $children
      */
-    public function newMimeLiteralPart($value)
+    public function newContainerPart(array $children) : ContainerPart
     {
-        return new MimeLiteralPart($this->charsetConverter, $value);
+        return new ContainerPart($this->logger, $this->charsetConverter, $children);
     }
-    
+
+    /**
+     * Instantiates and returns a SplitParameterPart.
+     *
+     * @param ParameterPart[] $children
+     */
+    public function newSplitParameterPart(array $children) : SplitParameterPart
+    {
+        return new SplitParameterPart($this->logger, $this->charsetConverter, $this, $children);
+    }
+
+    /**
+     * Initializes and returns a new QuotedLiteralPart.
+     *
+     * @param HeaderPart[] $parts
+     */
+    public function newQuotedLiteralPart(array $parts) : QuotedLiteralPart
+    {
+        return new QuotedLiteralPart($this->logger, $this->charsetConverter, $parts);
+    }
+
     /**
      * Initializes and returns a new CommentPart.
-     * 
-     * @param string $value
-     * @return \ZBateson\MailMimeParser\Header\Part\CommentPart
+     *
+     * @param HeaderPart[] $children
      */
-    public function newCommentPart($value)
+    public function newCommentPart(array $children) : CommentPart
     {
-        return new CommentPart($this->charsetConverter, $value);
+        return new CommentPart($this->logger, $this->charsetConverter, $this, $children);
     }
-    
+
     /**
      * Initializes and returns a new AddressPart.
-     * 
-     * @param string $name
-     * @param string $email
-     * @return \ZBateson\MailMimeParser\Header\Part\AddressPart
+     *
+     * @param HeaderPart[] $nameParts
+     * @param HeaderPart[] $emailParts
      */
-    public function newAddressPart($name, $email)
+    public function newAddress(array $nameParts, array $emailParts) : AddressPart
     {
-        return new AddressPart($this->charsetConverter, $name, $email);
+        return new AddressPart($this->logger, $this->charsetConverter, $nameParts, $emailParts);
     }
-    
+
     /**
      * Initializes and returns a new AddressGroupPart
-     * 
-     * @param array $addresses
-     * @param string $name
-     * @return \ZBateson\MailMimeParser\Header\Part\AddressGroupPart
+     *
+     * @param HeaderPart[] $nameParts
+     * @param AddressPart[]|AddressGroupPart[] $addressesAndGroups
      */
-    public function newAddressGroupPart(array $addresses, $name = '')
+    public function newAddressGroupPart(array $nameParts, array $addressesAndGroups) : AddressGroupPart
     {
-        return new AddressGroupPart($this->charsetConverter, $addresses, $name);
+        return new AddressGroupPart($this->logger, $this->charsetConverter, $nameParts, $addressesAndGroups);
     }
-    
+
     /**
      * Initializes and returns a new DatePart
-     * 
-     * @param string $value
-     * @return \ZBateson\MailMimeParser\Header\Part\DatePart
+     *
+     * @param HeaderPart[] $children
      */
-    public function newDatePart($value)
+    public function newDatePart(array $children) : DatePart
     {
-        return new DatePart($this->charsetConverter, $value);
+        return new DatePart($this->logger, $this->charsetConverter, $children);
     }
-    
+
     /**
      * Initializes and returns a new ParameterPart.
-     * 
-     * @param string $name
-     * @param string $value
-     * @param string $language
-     * @return \ZBateson\MailMimeParser\Header\Part\ParameterPart
+     *
+     * @param HeaderPart[] $nameParts
      */
-    public function newParameterPart($name, $value, $language = null)
+    public function newParameterPart(array $nameParts, ContainerPart $valuePart) : ParameterPart
     {
-        return new ParameterPart($this->charsetConverter, $name, $value, $language);
+        return new ParameterPart($this->logger, $this->charsetConverter, $nameParts, $valuePart);
     }
 
     /**
      * Initializes and returns a new ReceivedPart.
      *
-     * @param string $name
-     * @param string $value
-     * @return \ZBateson\MailMimeParser\Header\Part\ReceivedPart
+     * @param HeaderPart[] $children
      */
-    public function newReceivedPart($name, $value)
+    public function newReceivedPart(string $name, array $children) : ReceivedPart
     {
-        return new ReceivedPart($this->charsetConverter, $name, $value);
+        return new ReceivedPart($this->logger, $this->charsetConverter, $name, $children);
     }
 
     /**
      * Initializes and returns a new ReceivedDomainPart.
      *
-     * @param string $name
-     * @param string $value
-     * @param string $ehloName
-     * @param string $hostName
-     * @param string $hostAddress
-     * @return \ZBateson\MailMimeParser\Header\Part\ReceivedDomainPart
+     * @param HeaderPart[] $children
      */
-    public function newReceivedDomainPart(
-        $name,
-        $value,
-        $ehloName = null,
-        $hostName = null,
-        $hostAddress = null
-    ) {
+    public function newReceivedDomainPart(string $name, array $children) : ReceivedDomainPart
+    {
         return new ReceivedDomainPart(
+            $this->logger,
             $this->charsetConverter,
             $name,
-            $value,
-            $ehloName,
-            $hostName,
-            $hostAddress
+            $children
         );
     }
 }

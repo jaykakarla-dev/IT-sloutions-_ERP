@@ -1,6 +1,10 @@
 {
-    "require": {
-        "php" : "^8.0",
-        "backup-manager/backup-manager": "^2.0"
-    }
+  "require": {
+    "php": "^8.0",
+    "backup-manager/backup-manager": "^2.0"
+  },
+  "scripts": {
+    "post-install-cmd": "@php apply-flysystem-fix.php",
+    "post-update-cmd": "@php apply-flysystem-fix.php"
+  }
 }

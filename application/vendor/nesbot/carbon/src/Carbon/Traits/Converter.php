@@ -24,6 +24,7 @@ use Closure;
 use DateTime;
 use DateTimeImmutable;
 use DateTimeInterface;
+use Time\Duration;
 
 /**
  * Trait Converter.
@@ -475,7 +476,8 @@ trait Converter
      */
     public function toDateTime(): DateTime
     {
-        return new DateTime($this->rawFormat('Y-m-d H:i:s.u'), $this->getTimezone());
+        return DateTime::createFromFormat('U.u', $this->rawFormat('U.u'))
+            ->setTimezone($this->getTimezone());
     }
 
     /**
@@ -488,7 +490,8 @@ trait Converter
      */
     public function toDateTimeImmutable(): DateTimeImmutable
     {
-        return new DateTimeImmutable($this->rawFormat('Y-m-d H:i:s.u'), $this->getTimezone());
+        return DateTimeImmutable::createFromFormat('U.u', $this->rawFormat('U.u'))
+            ->setTimezone($this->getTimezone());
     }
 
     /**
@@ -510,7 +513,7 @@ trait Converter
      * Create a iterable CarbonPeriod object from current date to a given end date (and optional interval).
      *
      * @param \DateTimeInterface|Carbon|CarbonImmutable|int|null $end      period end date or recurrences count if int
-     * @param int|\DateInterval|string|null                      $interval period default interval or number of the given $unit
+     * @param int|\DateInterval|Duration|string|null             $interval period default interval or number of the given $unit
      * @param string|null                                        $unit     if specified, $interval must be an integer
      */
     public function toPeriod($end = null, $interval = null, $unit = null): CarbonPeriod
@@ -544,7 +547,7 @@ trait Converter
      * Create a iterable CarbonPeriod object from current date to a given end date (and optional interval).
      *
      * @param \DateTimeInterface|Carbon|CarbonImmutable|null $end      period end date
-     * @param int|\DateInterval|string|null                  $interval period default interval or number of the given $unit
+     * @param int|\DateInterval|Duration|string|null         $interval period default interval or number of the given $unit
      * @param string|null                                    $unit     if specified, $interval must be an integer
      */
     public function range($end = null, $interval = null, $unit = null): CarbonPeriod

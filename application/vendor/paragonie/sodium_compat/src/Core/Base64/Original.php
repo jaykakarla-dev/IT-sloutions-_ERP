@@ -108,6 +108,9 @@ class ParagonIE_Sodium_Core_Base64_Original
         }
 
         if ($strictPadding) {
+            if (($srcLen & 3) !== 0) {
+                throw new RangeException('Incorrect padding');
+            }
             if (($srcLen & 3) === 0) {
                 if ($src[$srcLen - 1] === '=') {
                     $srcLen--;
@@ -165,6 +168,7 @@ class ParagonIE_Sodium_Core_Base64_Original
                     ((($c1 << 4) | ($c2 >> 2)) & 0xff)
                 );
                 $err |= ($c0 | $c1 | $c2) >> 8;
+                $err |= ($c2 & 0x03);
             } elseif ($i + 1 < $srcLen) {
                 $c1 = self::decode6Bits($chunk[2]);
                 $dest .= pack(
@@ -172,6 +176,7 @@ class ParagonIE_Sodium_Core_Base64_Original
                     ((($c0 << 2) | ($c1 >> 4)) & 0xff)
                 );
                 $err |= ($c0 | $c1) >> 8;
+                $err |= ($c1 & 0x0f);
             } elseif ($i < $srcLen && $strictPadding) {
                 $err |= 1;
             }
@@ -184,6 +189,23 @@ class ParagonIE_Sodium_Core_Base64_Original
             );
         }
         return $dest;
+    }
+
+    /**
+     * @param string $encodedString
+     * @return string
+     */
+    public static function decodeNoPadding(
+        #[SensitiveParameter]
+        $encodedString
+    ) {
+        $srcLen = ParagonIE_Sodium_Core_Util::strlen($encodedString);
+        if (($srcLen & 3) === 1 || strpos($encodedString, '=') !== false) {
+            throw new InvalidArgumentException(
+                "decodeNoPadding() doesn't tolerate padding or incomplete quartets"
+            );
+        }
+        return self::decode($encodedString);
     }
     // COPY ParagonIE_Sodium_Core_Base64_Common ENDING HERE
 

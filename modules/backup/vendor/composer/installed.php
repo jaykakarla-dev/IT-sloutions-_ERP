@@ -1,9 +1,9 @@
 <?php return array(
     'root' => array(
         'name' => '__root__',
-        'pretty_version' => 'dev-master',
-        'version' => 'dev-master',
-        'reference' => 'c3cc352911ea008b1147ad69d740073a4583b4ea',
+        'pretty_version' => 'dev-main',
+        'version' => 'dev-main',
+        'reference' => '09366fbfea49c718a720c176877252131d536c2f',
         'type' => 'library',
         'install_path' => __DIR__ . '/../../',
         'aliases' => array(),
@@ -11,9 +11,9 @@
     ),
     'versions' => array(
         '__root__' => array(
-            'pretty_version' => 'dev-master',
-            'version' => 'dev-master',
-            'reference' => 'c3cc352911ea008b1147ad69d740073a4583b4ea',
+            'pretty_version' => 'dev-main',
+            'version' => 'dev-main',
+            'reference' => '09366fbfea49c718a720c176877252131d536c2f',
             'type' => 'library',
             'install_path' => __DIR__ . '/../../',
             'aliases' => array(),
@@ -56,9 +56,9 @@
             'dev_requirement' => false,
         ),
         'symfony/process' => array(
-            'pretty_version' => 'v5.4.40',
-            'version' => '5.4.40.0',
-            'reference' => 'deedcb3bb4669cae2148bc920eafd2b16dc7c046',
+            'pretty_version' => 'v5.4.54',
+            'version' => '5.4.54.0',
+            'reference' => '485d7b3f15ae329058d2407c9772c57ed4f564de',
             'type' => 'library',
             'install_path' => __DIR__ . '/../symfony/process',
             'aliases' => array(),

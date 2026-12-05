@@ -4,61 +4,71 @@
  *
  * @license http://opensource.org/licenses/bsd-license.php BSD
  */
+
 namespace ZBateson\MailMimeParser\Header;
 
-use ZBateson\MailMimeParser\Header\Consumer\AbstractConsumer;
-use ZBateson\MailMimeParser\Header\Consumer\ConsumerService;
-use ZBateson\MailMimeParser\Header\Part\MimeLiteralPart;
-use ZBateson\MailMimeParser\Header\Part\MimeLiteralPartFactory;
+use Psr\Log\LoggerInterface;
+use Psr\Log\LogLevel;
+use ZBateson\MailMimeParser\Header\Consumer\IConsumerService;
+use ZBateson\MailMimeParser\Header\Part\MimeToken;
+use ZBateson\MailMimeParser\Header\Part\MimeTokenPartFactory;
 
 /**
  * Allows a header to be mime-encoded and be decoded with a consumer after
  * decoding.
  *
- * The entire header's value must only consist of mime-encoded parts for this to
- * apply.
- * 
  * @author Zaahid Bateson
  */
 abstract class MimeEncodedHeader extends AbstractHeader
 {
     /**
-     * @var \ZBateson\MailMimeParser\Header\Part\MimeLiteralPartFactory for
-     * mime decoding.
+     * @var MimeTokenPartFactory for mime decoding.
      */
-    protected $mimeLiteralPartFactory;
+    protected MimeTokenPartFactory $mimeTokenPartFactory;
 
     /**
-     * Includes
-     *
-     * @param ConsumerService $consumerService
-     * @param string $name
-     * @param string $value
+     * @var MimeLiteralPart[] the mime encoded parsed parts of this header that
+     *      recorded errors while decoding
      */
+    protected $mimeEncodedParsedParts = [];
+
     public function __construct(
-        MimeLiteralPartFactory $mimeLiteralPartFactory,
-        ConsumerService $consumerService,
-        $name,
-        $value
+        LoggerInterface $logger,
+        MimeTokenPartFactory $mimeTokenPartFactory,
+        IConsumerService $consumerService,
+        string $name,
+        string $value,
+        ?int $maxTokenCount = null
     ) {
-        $this->mimeLiteralPartFactory = $mimeLiteralPartFactory;
-        parent::__construct($consumerService, $name, $value);
+        $this->mimeTokenPartFactory = $mimeTokenPartFactory;
+        parent::__construct($logger, $consumerService, $name, $value, $maxTokenCount);
     }
 
     /**
-     * Mime-decodes the raw value if the whole raw value only consists of mime-
-     * encoded parts and whitespace prior to invoking the passed consumer.
-     *
-     * @param AbstractConsumer $consumer
+     * Mime-decodes any mime-encoded parts prior to invoking
+     * parent::parseHeaderValue.
      */
-    protected function setParseHeaderValue(AbstractConsumer $consumer)
+    protected function parseHeaderValue(IConsumerService $consumer, string $value, ?int $maxTokenCount = null) : void
     {
-        $value = $this->rawValue;
-        $matchp = '~^(\s*' . MimeLiteralPart::MIME_PART_PATTERN . '\s*)+$~';
-        if (preg_match($matchp, $value)) {
-            $p = $this->mimeLiteralPartFactory->newInstance($value);
-            $value = $p->getValue();
-        }
-        $this->parts = $consumer($value);
+        // handled differently from MimeLiteralPart's decoding which ignores
+        // whitespace between parts, etc...
+        $matchp = '~(' . MimeToken::MIME_PART_PATTERN . ')~';
+        $aMimeParts = \preg_split($matchp, $value, -1, PREG_SPLIT_DELIM_CAPTURE | PREG_SPLIT_NO_EMPTY);
+        $parts = \array_map([$this->mimeTokenPartFactory, 'newInstance'], $aMimeParts);
+        parent::parseHeaderValue(
+            $consumer,
+            \implode('', \array_map(fn ($part) => $part->getValue(), $parts)),
+            $maxTokenCount
+        );
+        // only kept so their errors are reachable, so parts without any can go
+        $this->mimeEncodedParsedParts = \array_values(\array_filter(
+            $parts,
+            fn ($part) => $part->hasAnyErrors(false, LogLevel::DEBUG)
+        ));
+    }
+
+    protected function getErrorBagChildren() : array
+    {
+        return \array_values(\array_filter(\array_merge($this->getAllParts(), $this->mimeEncodedParsedParts)));
     }
 }

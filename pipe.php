@@ -110,7 +110,7 @@ $instance->load->helper('misc');
 $instance->load->helper('database');
 
 $mailParser = new \ZBateson\MailMimeParser\MailMimeParser();
-$message    = $mailParser->parse($input);
+$message    = $mailParser->parse($input, true);
 
 $body = $message->getHtmlContent();
 
