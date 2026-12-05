@@ -1,0 +1,59 @@
+AddDefaultCharset utf-8
+
+# Compress text responses once at Apache. CI output compression remains disabled.
+<IfModule mod_deflate.c>
+AddOutputFilterByType DEFLATE text/html text/plain text/css text/javascript application/javascript application/json application/xml image/svg+xml
+</IfModule>
+
+# Versioned Perfex assets can be cached aggressively by browsers/CDNs.
+<IfModule mod_expires.c>
+ExpiresActive On
+ExpiresByType text/css "access plus 30 days"
+ExpiresByType application/javascript "access plus 30 days"
+ExpiresByType text/javascript "access plus 30 days"
+ExpiresByType image/png "access plus 30 days"
+ExpiresByType image/jpeg "access plus 30 days"
+ExpiresByType image/gif "access plus 30 days"
+ExpiresByType image/webp "access plus 30 days"
+ExpiresByType image/avif "access plus 30 days"
+ExpiresByType image/svg+xml "access plus 30 days"
+ExpiresByType image/x-icon "access plus 30 days"
+ExpiresByType font/woff "access plus 1 year"
+ExpiresByType font/woff2 "access plus 1 year"
+</IfModule>
+
+<IfModule mod_headers.c>
+<FilesMatch "\.(?:css|js|png|jpe?g|gif|webp|avif|svg|ico)$">
+Header set Cache-Control "public, max-age=2592000"
+</FilesMatch>
+<FilesMatch "\.(?:woff2?|ttf|otf|eot)$">
+Header set Cache-Control "public, max-age=31536000, immutable"
+</FilesMatch>
+
+# Baseline security headers (also enforced in PHP for dynamic responses).
+Header always set X-Content-Type-Options "nosniff"
+Header always set X-Frame-Options "SAMEORIGIN"
+Header always set Referrer-Policy "strict-origin-when-cross-origin"
+Header always set X-Permitted-Cross-Domain-Policies "none"
+Header always set Permissions-Policy "geolocation=(), microphone=(), camera=()"
+# HSTS is only honored by browsers over HTTPS; harmless on plain HTTP.
+Header always set Strict-Transport-Security "max-age=31536000; includeSubDomains" "expr=%{HTTPS} == 'on'"
+Header unset X-Powered-By
+</IfModule>
+
+# Block direct access to sensitive dotfiles and env files.
+<FilesMatch "(^\.env|\.env\.example|composer\.(json|lock)|\.gitignore|\.gitattributes)$">
+Require all denied
+</FilesMatch>
+
+<IfModule mod_rewrite.c>
+RewriteEngine on
+
+# Send the bare site root straight to the admin area
+RewriteRule ^$ /admin [R=302,L]
+
+RewriteCond $1 !^(index\.php|resources|robots\.txt)
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^(.*)$ index.php?/$1 [L,QSA]
+</IfModule>

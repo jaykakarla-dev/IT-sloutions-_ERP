@@ -1,0 +1,17 @@
+<!--
+  Adaptive launcher foreground = your falcon, inset so it fits the icon safe
+  zone (never clipped by the circle/rounded mask).
+
+  To use YOUR exact icon:
+    1. Save the red-falcon image as a PNG named  falcon_icon.png
+    2. Put it in:  app/src/main/res/drawable-nodpi/falcon_icon.png
+    3. DELETE the placeholder  app/src/main/res/drawable/falcon_icon.xml
+       (avoids a duplicate-resource error)
+  Nothing else to change — this file already points at @drawable/falcon_icon.
+-->
+<inset xmlns:android="http://schemas.android.com/apk/res/android"
+    android:drawable="@drawable/falcon_icon"
+    android:insetLeft="14dp"
+    android:insetRight="14dp"
+    android:insetTop="14dp"
+    android:insetBottom="14dp" />

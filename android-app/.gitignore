@@ -1,0 +1,23 @@
+*.iml
+.gradle/
+/local.properties
+/.idea/
+.DS_Store
+/build
+/app/build
+/captures
+.externalNativeBuild
+.cxx/
+*.apk
+*.aab
+*.keystore
+!debug.keystore
+
+# Android Studio AI agent scratch
+.artifacts/
+_build.ps1
+
+# Release signing secrets - keep OUT of git
+keystore.properties
+*.jks
+_genkey.ps1

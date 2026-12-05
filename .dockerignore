@@ -1,0 +1,32 @@
+# VCS
+.git
+.gitignore
+.gitattributes
+
+# Local dev tooling / artifacts
+_server_router.php
+_live_browser.py
+*.log
+
+# Local session files (recreated at runtime)
+temp/sessions/*
+
+# Database backups (contain real data - never bake into the image)
+backups/*.zip
+backups/_extracted/
+
+# Kiro / agent skills & tooling (not part of the app)
+.kiro/
+.agents/
+
+# Node / build tooling (not needed at runtime)
+node_modules/
+
+# Android app source (not part of the PHP web app)
+android-app/
+
+# Editor
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

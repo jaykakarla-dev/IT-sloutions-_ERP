@@ -1,0 +1,21 @@
+<resources>
+    <!-- Falconova brand: red falcon on black -->
+    <color name="brand_primary">#ED1C24</color>
+    <color name="brand_primary_dark">#0B0B0B</color>
+    <color name="surface">#FFFFFF</color>
+    <color name="foreground">#111111</color>
+    <color name="muted_foreground">#6B7280</color>
+    <color name="ic_launcher_background">#000000</color>
+
+    <!-- Splash palette: near-black depth with accessible warm text. -->
+    <color name="splash_background_start">#32080C</color>
+    <color name="splash_background_center">#150407</color>
+    <color name="splash_background_end">#020202</color>
+    <color name="splash_text_primary">#FFF9F9</color>
+    <color name="splash_text_secondary">#F4A2A5</color>
+    <color name="splash_glow_strong">#73ED1C24</color>
+    <color name="splash_glow_soft">#30ED1C24</color>
+    <color name="splash_glow_clear">#00ED1C24</color>
+    <color name="splash_ring">#99ED1C24</color>
+    <color name="splash_sweep">#47ED1C24</color>
+</resources>

@@ -1,0 +1,13 @@
+<resources>
+    <string name="app_name">Sales</string>
+    <string name="offline_title">Can\'t reach the server</string>
+    <string name="offline_message">Check your internet connection and try again.</string>
+    <string name="retry">Retry</string>
+    <string name="downloading">Downloading file…</string>
+    <string name="downloading_named">Downloading %1$s</string>
+    <string name="download_failed">Download failed</string>
+    <string name="file_picker_error">Cannot open file picker</string>
+    <string name="no_app_to_open">No app found to open this link</string>
+    <string name="splash_title">FALCONOVA</string>
+    <string name="splash_tagline">DIGITAL MARKETING AGENCY</string>
+</resources>

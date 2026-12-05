@@ -1,0 +1,1895 @@
+/* Falconova admin UI: fast, dependency-free light/dark design layer. */
+:root {
+    --fn-brand: #ed1c24;
+    --fn-brand-hover: #d9151d;
+    --fn-sidebar-width: 272px;
+    --fn-sidebar-compact: 78px;
+    --fn-bg: #f3f5f8;
+    --fn-surface: #ffffff;
+    --fn-surface-raised: #ffffff;
+    --fn-surface-soft: #f7f8fa;
+    --fn-border: #e4e8ef;
+    --fn-border-strong: #d4dae4;
+    --fn-text: #182033;
+    --fn-text-soft: #4f5b6d;
+    --fn-muted: #7b8494;
+    --fn-sidebar-bg: #ffffff;
+    --fn-sidebar-text: #586273;
+    --fn-sidebar-hover: #f3f4f6;
+    --fn-sidebar-active: #17191d;
+    --fn-sidebar-active-text: #ffffff;
+    --fn-header: rgba(255, 255, 255, 0.92);
+    --fn-shadow-sm: 0 1px 2px rgba(16, 24, 40, 0.04);
+    --fn-shadow-md: 0 12px 32px rgba(16, 24, 40, 0.09);
+    --fn-shadow-lg: 0 24px 64px rgba(16, 24, 40, 0.15);
+    --fn-radius-sm: 10px;
+    --fn-radius: 14px;
+    --fn-radius-lg: 20px;
+    --fn-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+html[data-theme="dark"] {
+    color-scheme: dark;
+    --fn-bg: #0d0f13;
+    --fn-surface: #15181e;
+    --fn-surface-raised: #1b1f26;
+    --fn-surface-soft: #111419;
+    --fn-border: #292e38;
+    --fn-border-strong: #343b47;
+    --fn-text: #f4f6f8;
+    --fn-text-soft: #c0c7d2;
+    --fn-muted: #8993a3;
+    --fn-sidebar-bg: #090a0c;
+    --fn-sidebar-text: #aeb5c0;
+    --fn-sidebar-hover: #191c21;
+    --fn-sidebar-active: #24272d;
+    --fn-sidebar-active-text: #ffffff;
+    --fn-header: rgba(18, 21, 26, 0.92);
+    --fn-shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3);
+    --fn-shadow-md: 0 16px 38px rgba(0, 0, 0, 0.28);
+    --fn-shadow-lg: 0 28px 72px rgba(0, 0, 0, 0.45);
+}
+
+/* Admin shell */
+body:not(.login_admin) {
+    color: var(--fn-text);
+    background: var(--fn-bg);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+}
+
+body:not(.login_admin) #wrapper {
+    margin-left: var(--fn-sidebar-width);
+    background: var(--fn-bg);
+    transition: margin-left 240ms var(--fn-ease);
+}
+
+[dir="rtl"] body:not(.login_admin) #wrapper {
+    margin-right: var(--fn-sidebar-width);
+    margin-left: 0;
+}
+
+body:not(.login_admin) .content {
+    padding: 24px;
+}
+
+body:not(.login_admin) a:focus-visible,
+body:not(.login_admin) button:focus-visible,
+body:not(.login_admin) input:focus-visible,
+body:not(.login_admin) select:focus-visible,
+body:not(.login_admin) textarea:focus-visible {
+    outline: 2px solid var(--fn-brand);
+    outline-offset: 2px;
+}
+
+/* Header */
+body:not(.login_admin) #header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    height: 64px;
+    color: var(--fn-text-soft);
+    background: var(--fn-header);
+    border-bottom: 1px solid var(--fn-border);
+    box-shadow: var(--fn-shadow-sm);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+}
+
+body:not(.login_admin) #header #logo {
+    display: none !important;
+}
+
+body:not(.login_admin) #header .hide-menu {
+    width: 38px;
+    height: 38px;
+    margin-top: 13px !important;
+    align-items: center;
+    justify-content: center;
+    color: var(--fn-text-soft) !important;
+    border-radius: 11px !important;
+}
+
+body:not(.login_admin) #header .hide-menu:hover {
+    background: var(--fn-surface-soft) !important;
+}
+
+body:not(.login_admin) #top_search {
+    margin-top: 3px;
+}
+
+body:not(.login_admin) #top_search #search_input {
+    color: var(--fn-text) !important;
+    background: var(--fn-surface-soft) !important;
+    border: 1px solid var(--fn-border) !important;
+    border-radius: 12px !important;
+}
+
+body:not(.login_admin) #header .navbar-nav>li>a {
+    color: var(--fn-muted);
+    height: 64px;
+    padding-top: 23px;
+}
+
+body:not(.login_admin) #header .navbar-nav>li>a:hover,
+body:not(.login_admin) #header .navbar-nav>li>a:focus {
+    color: var(--fn-text);
+}
+
+.fn-theme-toggle {
+    width: 38px;
+    height: 38px;
+    display: inline-grid;
+    place-items: center;
+    margin-top: 13px;
+    padding: 0;
+    color: var(--fn-text-soft);
+    background: var(--fn-surface-soft);
+    border: 1px solid var(--fn-border);
+    border-radius: 11px;
+    cursor: pointer;
+    transition: color 180ms ease, background 180ms ease, transform 180ms ease;
+}
+
+.fn-theme-toggle:hover {
+    color: var(--fn-brand);
+    background: var(--fn-surface);
+    transform: translateY(-1px);
+}
+
+.fn-theme-toggle svg {
+    width: 19px;
+    height: 19px;
+    display: block;
+}
+
+.fn-theme-sun {
+    display: none !important;
+}
+
+html[data-theme="dark"] .fn-theme-sun {
+    display: block !important;
+}
+
+html[data-theme="dark"] .fn-theme-moon {
+    display: none !important;
+}
+
+.fn-mobile-theme {
+    display: none !important;
+}
+
+/* Sidebar structure */
+body:not(.login_admin) #menu.sidebar {
+    position: fixed;
+    inset: 0 auto 0 0;
+    z-index: 110;
+    width: var(--fn-sidebar-width) !important;
+    height: 100vh;
+    height: 100dvh;
+    display: flex;
+    flex-direction: column;
+    padding: 14px 12px 12px;
+    overflow: visible;
+    color: var(--fn-sidebar-text);
+    background: var(--fn-sidebar-bg);
+    border: 0;
+    border-right: 1px solid var(--fn-border);
+    box-shadow: 8px 0 30px rgba(16, 24, 40, 0.05);
+    transition: width 240ms var(--fn-ease), transform 240ms var(--fn-ease), box-shadow 240ms ease;
+}
+
+[dir="rtl"] body:not(.login_admin) #menu.sidebar {
+    inset: 0 0 0 auto;
+    border-right: 0;
+    border-left: 1px solid var(--fn-border);
+}
+
+.fn-sidebar-head {
+    order: 0;
+    height: 48px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex: 0 0 auto;
+    margin-bottom: 12px;
+}
+
+.fn-sidebar-brand {
+    min-width: 0;
+    display: flex;
+    align-items: center;
+    flex: 1;
+    gap: 11px;
+    color: var(--fn-text) !important;
+    text-decoration: none !important;
+}
+
+.fn-sidebar-brand-full {
+    display: block;
+    width: auto;
+    height: auto;
+    max-width: 100%;
+    max-height: 40px;
+    object-fit: contain;
+}
+
+.fn-sidebar-brand-icon {
+    display: none;
+    width: 38px;
+    height: 38px;
+    object-fit: contain;
+}
+
+.fn-sidebar-brand-text {
+    overflow: hidden;
+    color: var(--fn-text);
+    font-size: 14px;
+    font-weight: 750;
+    line-height: 1.2;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.fn-sidebar-collapse {
+    width: 30px;
+    height: 30px;
+    flex: 0 0 30px;
+    display: grid;
+    place-items: center;
+    padding: 0;
+    color: var(--fn-muted);
+    background: var(--fn-surface-soft);
+    border: 1px solid var(--fn-border);
+    border-radius: 50%;
+    cursor: pointer;
+    transition: color 180ms ease, transform 240ms var(--fn-ease);
+}
+
+.fn-sidebar-collapse:hover {
+    color: var(--fn-brand);
+}
+
+.fn-sidebar-collapse svg {
+    width: 15px;
+    height: 15px;
+    display: block;
+}
+
+.fn-sidebar-search {
+    order: 1;
+    position: relative;
+    display: flex;
+    align-items: center;
+    flex: 0 0 auto;
+    margin-bottom: 12px;
+}
+
+.fn-sidebar-search>i {
+    position: absolute;
+    left: 13px;
+    z-index: 1;
+    color: var(--fn-muted);
+    font-size: 13px;
+    pointer-events: none;
+}
+
+[dir="rtl"] .fn-sidebar-search>i {
+    right: 13px;
+    left: auto;
+}
+
+.fn-sidebar-search input {
+    width: 100%;
+    height: 40px;
+    padding: 8px 42px 8px 36px;
+    color: var(--fn-text);
+    background: var(--fn-surface-soft);
+    border: 1px solid var(--fn-border);
+    border-radius: 11px;
+    font-size: 13px;
+    transition: border-color 180ms ease, box-shadow 180ms ease;
+}
+
+[dir="rtl"] .fn-sidebar-search input {
+    padding: 8px 36px 8px 42px;
+}
+
+.fn-sidebar-search input:focus {
+    border-color: var(--fn-brand);
+    box-shadow: 0 0 0 3px rgba(237, 28, 36, 0.1);
+    outline: 0;
+}
+
+.fn-sidebar-search kbd {
+    position: absolute;
+    right: 9px;
+    padding: 2px 6px;
+    color: var(--fn-muted);
+    background: var(--fn-surface);
+    border: 1px solid var(--fn-border);
+    border-radius: 6px;
+    box-shadow: none;
+    font-family: inherit;
+    font-size: 10px;
+    font-weight: 600;
+}
+
+[dir="rtl"] .fn-sidebar-search kbd {
+    right: auto;
+    left: 9px;
+}
+
+/* Sidebar navigation */
+body:not(.login_admin) #side-menu {
+    order: 2;
+    flex: 1 1 auto;
+    min-height: 0;
+    margin: 0 !important;
+    padding: 2px 2px 12px;
+    overflow-x: hidden;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-width: thin;
+    scrollbar-color: var(--fn-border-strong) transparent;
+}
+
+body:not(.login_admin) #side-menu::-webkit-scrollbar {
+    width: 5px;
+}
+
+body:not(.login_admin) #side-menu::-webkit-scrollbar-thumb {
+    background: var(--fn-border-strong);
+    border-radius: 10px;
+}
+
+body:not(.login_admin) .sidebar>ul.nav>li {
+    margin: 3px 0;
+    border: 0 !important;
+}
+
+body:not(.login_admin) .sidebar ul.nav li a {
+    min-height: 42px;
+    display: flex;
+    align-items: center;
+    position: relative;
+    margin: 0;
+    padding: 9px 11px;
+    overflow: hidden;
+    color: var(--fn-sidebar-text);
+    background: transparent !important;
+    border: 0 !important;
+    border-radius: 11px !important;
+    box-shadow: none !important;
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.25;
+    transition: color 170ms ease, background 170ms ease, transform 170ms ease;
+}
+
+body:not(.login_admin) .sidebar ul.nav li a:hover,
+body:not(.login_admin) .sidebar ul.nav li a:focus {
+    color: var(--fn-text);
+    background: var(--fn-sidebar-hover) !important;
+    transform: translateX(2px);
+}
+
+[dir="rtl"] body:not(.login_admin) .sidebar ul.nav li a:hover,
+[dir="rtl"] body:not(.login_admin) .sidebar ul.nav li a:focus {
+    transform: translateX(-2px);
+}
+
+body:not(.login_admin) .sidebar>ul.nav>li.active>a,
+body:not(.login_admin) .sidebar>ul.nav>li.active>a:hover,
+body:not(.login_admin) .sidebar>ul.nav>li.active>a:focus {
+    color: var(--fn-sidebar-active-text) !important;
+    background: var(--fn-sidebar-active) !important;
+    box-shadow: 0 8px 20px rgba(17, 24, 39, 0.14) !important;
+    transform: none;
+}
+
+body:not(.login_admin) .sidebar ul.nav li a i.menu-icon {
+    width: 24px;
+    flex: 0 0 24px;
+    display: inline-grid;
+    place-items: center;
+    float: none;
+    margin: 0 11px 0 0;
+    color: currentColor;
+    font-size: 16px;
+    line-height: 1;
+    opacity: 0.88;
+}
+
+[dir="rtl"] body:not(.login_admin) .sidebar ul.nav li a i.menu-icon {
+    margin: 0 0 0 11px;
+}
+
+body:not(.login_admin) .sidebar .menu-text,
+body:not(.login_admin) .sidebar .sub-menu-text {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+body:not(.login_admin) .sidebar .arrow {
+    margin-left: auto;
+    padding: 0;
+    color: currentColor;
+    opacity: 0.62;
+}
+
+[dir="rtl"] body:not(.login_admin) .sidebar .arrow {
+    margin-right: auto;
+    margin-left: 0;
+}
+
+body:not(.login_admin) .sidebar ul.nav li .nav-second-level {
+    position: relative;
+    margin: 4px 0 7px 21px;
+    padding: 2px 0 2px 13px;
+    border-left: 1px solid var(--fn-border);
+}
+
+[dir="rtl"] body:not(.login_admin) .sidebar ul.nav li .nav-second-level {
+    margin: 4px 21px 7px 0;
+    padding: 2px 13px 2px 0;
+    border-right: 1px solid var(--fn-border);
+    border-left: 0;
+}
+
+body:not(.login_admin) .sidebar ul.nav li .nav-second-level li a {
+    min-height: 35px;
+    padding: 7px 10px !important;
+    color: var(--fn-muted);
+    font-size: 12px;
+    font-weight: 550;
+}
+
+body:not(.login_admin) .sidebar ul.nav li .nav-second-level li.active>a {
+    color: var(--fn-text) !important;
+    background: var(--fn-sidebar-hover) !important;
+    font-weight: 700;
+}
+
+body:not(.login_admin) .sidebar .badge {
+    margin-left: auto;
+    border-radius: 999px;
+    font-size: 10px;
+    line-height: 1.2;
+}
+
+.fn-menu-filtered {
+    display: none !important;
+}
+
+/* Profile dock */
+body:not(.login_admin) #menu .sidebar-user-profile {
+    order: 3;
+    flex: 0 0 auto;
+    margin: 10px 0 0 !important;
+    padding-top: 10px;
+    border-top: 1px solid var(--fn-border);
+}
+
+body:not(.login_admin) #menu .sidebar-user-profile>.profile {
+    min-height: 52px;
+    padding: 7px 8px !important;
+    color: var(--fn-text) !important;
+    background: var(--fn-surface-soft) !important;
+    border: 1px solid var(--fn-border) !important;
+    border-radius: 13px !important;
+    box-shadow: none !important;
+}
+
+body:not(.login_admin) #menu .sidebar-user-profile>.profile:hover {
+    background: var(--fn-surface) !important;
+}
+
+body:not(.login_admin) #menu .staff-profile-image-small {
+    width: 36px;
+    height: 36px;
+    flex: 0 0 36px;
+    object-fit: cover;
+}
+
+body:not(.login_admin) #menu .sidebar-user-profile .dropdown-menu {
+    right: 0;
+    bottom: 58px;
+    left: 0;
+    top: auto;
+    width: auto !important;
+}
+
+/* Explicit desktop sidebar states: menu and content always move together. */
+@media (min-width: 769px) {
+    html[data-sidebar="expanded"] body:not(.login_admin) #wrapper {
+        margin-left: var(--fn-sidebar-width) !important;
+    }
+
+    html[dir="rtl"][data-sidebar="expanded"] body:not(.login_admin) #wrapper {
+        margin-right: var(--fn-sidebar-width) !important;
+        margin-left: 0 !important;
+    }
+
+    html[data-sidebar="expanded"] body:not(.login_admin) #menu.sidebar {
+        width: var(--fn-sidebar-width) !important;
+    }
+
+    html[data-sidebar="compact"] body:not(.login_admin) #wrapper {
+        margin-left: var(--fn-sidebar-compact) !important;
+    }
+
+    html[dir="rtl"][data-sidebar="compact"] body:not(.login_admin) #wrapper {
+        margin-right: var(--fn-sidebar-compact) !important;
+        margin-left: 0 !important;
+    }
+
+    html[data-sidebar="compact"] body:not(.login_admin) #menu.sidebar {
+        width: var(--fn-sidebar-compact) !important;
+        box-shadow: 4px 0 18px rgba(16, 24, 40, 0.045);
+    }
+
+    html[data-sidebar="compact"] body:not(.login_admin) #menu.sidebar .fn-sidebar-brand-text,
+    html[data-sidebar="compact"] body:not(.login_admin) #menu.sidebar .fn-sidebar-search input,
+    html[data-sidebar="compact"] body:not(.login_admin) #menu.sidebar .fn-sidebar-search kbd,
+    html[data-sidebar="compact"] body:not(.login_admin) #menu.sidebar .menu-text,
+    html[data-sidebar="compact"] body:not(.login_admin) #menu.sidebar .sub-menu-text,
+    html[data-sidebar="compact"] body:not(.login_admin) #menu.sidebar .sidebar-user-profile .profile>span>span,
+    html[data-sidebar="compact"] body:not(.login_admin) #menu.sidebar .sidebar .arrow,
+    html[data-sidebar="compact"] body:not(.login_admin) #menu.sidebar .sidebar .badge {
+        width: 0 !important;
+        max-width: 0 !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        overflow: hidden;
+        opacity: 0;
+        pointer-events: none;
+    }
+
+    html[data-sidebar="compact"] body:not(.login_admin) #menu.sidebar .fn-sidebar-search {
+        width: 42px;
+        height: 40px;
+        margin-left: 5px;
+        background: var(--fn-surface-soft);
+        border: 1px solid var(--fn-border);
+        border-radius: 11px;
+        pointer-events: none;
+    }
+
+    html[data-sidebar="compact"] body:not(.login_admin) #menu.sidebar .fn-sidebar-search>i {
+        left: 13px;
+    }
+
+    html[data-sidebar="compact"] body:not(.login_admin) #menu.sidebar .fn-sidebar-head {
+        justify-content: center;
+    }
+
+    html[data-sidebar="compact"] body:not(.login_admin) #menu.sidebar .fn-sidebar-brand {
+        flex: 0 0 38px;
+        max-width: 38px;
+        justify-content: center;
+        overflow: hidden;
+    }
+
+    html[data-sidebar="compact"] body:not(.login_admin) #menu.sidebar .fn-sidebar-brand-full {
+        display: none;
+    }
+
+    html[data-sidebar="compact"] body:not(.login_admin) #menu.sidebar .fn-sidebar-brand-icon {
+        display: block;
+        width: 38px;
+        max-width: 38px;
+        height: 38px;
+        max-height: 38px;
+    }
+
+    html[data-sidebar="compact"] body:not(.login_admin) #menu.sidebar .fn-sidebar-collapse {
+        position: absolute;
+        top: 18px;
+        right: -15px;
+    }
+
+    html[data-sidebar="compact"] body:not(.login_admin) #menu.sidebar .fn-sidebar-collapse svg {
+        transform: rotate(180deg);
+    }
+
+    html[dir="rtl"][data-sidebar="compact"] body:not(.login_admin) #menu.sidebar .fn-sidebar-collapse {
+        right: auto;
+        left: -15px;
+    }
+
+    html[data-sidebar="compact"] body:not(.login_admin) #menu.sidebar .sidebar ul.nav li a {
+        justify-content: center;
+        padding-right: 9px;
+        padding-left: 9px;
+    }
+
+    html[data-sidebar="compact"] body:not(.login_admin) #menu.sidebar .sidebar ul.nav li a i.menu-icon {
+        margin: 0;
+    }
+
+    html[data-sidebar="compact"] body:not(.login_admin) #menu.sidebar .nav-second-level {
+        display: none !important;
+    }
+
+    html[data-sidebar="compact"] body:not(.login_admin) #menu.sidebar .sidebar-user-profile>.profile {
+        display: grid;
+        place-items: center;
+        padding: 7px !important;
+    }
+
+    html[data-sidebar="compact"] body:not(.login_admin) #menu.sidebar .sidebar-user-profile>.profile>span {
+        gap: 0;
+    }
+}
+
+/* Shared surfaces, controls, tables and overlays */
+body:not(.login_admin) .panel_s,
+body:not(.login_admin) .panel,
+body:not(.login_admin) .modal-content,
+body:not(.login_admin) .dropdown-menu,
+body:not(.login_admin) .popover {
+    color: var(--fn-text);
+    background: var(--fn-surface);
+    border-color: var(--fn-border);
+    border-radius: var(--fn-radius);
+    box-shadow: var(--fn-shadow-sm);
+}
+
+body:not(.login_admin) .panel_s>.panel-body,
+body:not(.login_admin) .panel-body,
+body:not(.login_admin) .panel-footer,
+body:not(.login_admin) .modal-header,
+body:not(.login_admin) .modal-body,
+body:not(.login_admin) .modal-footer {
+    color: var(--fn-text);
+    background: var(--fn-surface);
+    border-color: var(--fn-border);
+}
+
+body:not(.login_admin) .panel_s>.panel-body {
+    border-radius: var(--fn-radius);
+    box-shadow: var(--fn-shadow-sm);
+}
+
+body:not(.login_admin) .form-control,
+body:not(.login_admin) .bootstrap-select>.btn,
+body:not(.login_admin) .select2-container .select2-selection,
+body:not(.login_admin) .input-group-addon {
+    color: var(--fn-text);
+    background: var(--fn-surface);
+    border-color: var(--fn-border-strong);
+    border-radius: var(--fn-radius-sm);
+    box-shadow: none;
+}
+
+body:not(.login_admin) .form-control:focus,
+body:not(.login_admin) .bootstrap-select.open>.btn {
+    border-color: var(--fn-brand);
+    box-shadow: 0 0 0 3px rgba(237, 28, 36, 0.1);
+}
+
+body:not(.login_admin) .form-control::placeholder {
+    color: var(--fn-muted);
+}
+
+body:not(.login_admin) .control-label,
+body:not(.login_admin) label {
+    color: var(--fn-text-soft);
+}
+
+body:not(.login_admin) .btn {
+    border-radius: 10px;
+    transition: transform 160ms ease, box-shadow 160ms ease, background 160ms ease;
+}
+
+body:not(.login_admin) .btn:hover {
+    transform: translateY(-1px);
+}
+
+body:not(.login_admin) .btn-primary {
+    color: #fff;
+    background: var(--fn-brand);
+    border-color: var(--fn-brand);
+    box-shadow: 0 6px 16px rgba(237, 28, 36, 0.18);
+}
+
+body:not(.login_admin) .btn-primary:hover,
+body:not(.login_admin) .btn-primary:focus {
+    color: #fff;
+    background: var(--fn-brand-hover);
+    border-color: var(--fn-brand-hover);
+}
+
+body:not(.login_admin) .table {
+    color: var(--fn-text-soft);
+    background: transparent;
+}
+
+body:not(.login_admin) .table>thead>tr>th {
+    color: var(--fn-muted);
+    background: var(--fn-surface-soft);
+    border-color: var(--fn-border);
+    font-size: 11px;
+    font-weight: 750;
+    letter-spacing: 0.045em;
+    text-transform: uppercase;
+}
+
+body:not(.login_admin) .table>tbody>tr>td,
+body:not(.login_admin) .table>tfoot>tr>td {
+    background: var(--fn-surface);
+    border-color: var(--fn-border);
+}
+
+body:not(.login_admin) .table-hover>tbody>tr:hover>td {
+    background: var(--fn-surface-soft);
+}
+
+body:not(.login_admin) .dropdown-menu>li>a {
+    color: var(--fn-text-soft);
+    border-radius: 8px;
+}
+
+body:not(.login_admin) .dropdown-menu>li>a:hover,
+body:not(.login_admin) .dropdown-menu>li>a:focus {
+    color: var(--fn-text);
+    background: var(--fn-surface-soft);
+}
+
+body:not(.login_admin) .dropdown-menu {
+    padding: 7px;
+    box-shadow: var(--fn-shadow-md);
+}
+
+body:not(.login_admin) .nav-tabs {
+    border-color: var(--fn-border);
+}
+
+body:not(.login_admin) .nav-tabs>li>a {
+    color: var(--fn-muted);
+    border-radius: 10px 10px 0 0;
+}
+
+body:not(.login_admin) .nav-tabs>li.active>a,
+body:not(.login_admin) .nav-tabs>li.active>a:hover,
+body:not(.login_admin) .nav-tabs>li.active>a:focus {
+    color: var(--fn-text);
+    background: var(--fn-surface);
+    border-color: var(--fn-border);
+    border-bottom-color: var(--fn-surface);
+}
+
+body:not(.login_admin) .text-muted {
+    color: var(--fn-muted) !important;
+}
+
+body:not(.login_admin) hr {
+    border-color: var(--fn-border);
+}
+
+body:not(.login_admin) .dataTables_wrapper,
+body:not(.login_admin) .dataTables_info,
+body:not(.login_admin) .dataTables_length,
+body:not(.login_admin) .dataTables_filter {
+    color: var(--fn-text-soft);
+}
+
+body:not(.login_admin) .pagination>li>a,
+body:not(.login_admin) .pagination>li>span {
+    color: var(--fn-text-soft);
+    background: var(--fn-surface);
+    border-color: var(--fn-border);
+}
+
+body:not(.login_admin) .pagination>.active>a,
+body:not(.login_admin) .pagination>.active>span {
+    color: #fff;
+    background: var(--fn-brand);
+    border-color: var(--fn-brand);
+}
+
+body:not(.login_admin) .modal-backdrop.in {
+    opacity: 0.58;
+}
+
+body:not(.login_admin) .alert {
+    border: 0;
+    border-radius: 11px;
+}
+
+body:not(.login_admin) .badge {
+    border-radius: 999px;
+}
+
+/* Dark-mode compatibility for legacy hard-coded surfaces */
+html[data-theme="dark"] body:not(.login_admin) .tw-bg-white,
+html[data-theme="dark"] body:not(.login_admin) .bg-white,
+html[data-theme="dark"] body:not(.login_admin) .well,
+html[data-theme="dark"] body:not(.login_admin) .list-group-item,
+html[data-theme="dark"] body:not(.login_admin) .mobile-navbar,
+html[data-theme="dark"] body:not(.login_admin) .select2-dropdown,
+html[data-theme="dark"] body:not(.login_admin) .bootstrap-select .dropdown-menu {
+    color: var(--fn-text) !important;
+    background: var(--fn-surface) !important;
+    border-color: var(--fn-border) !important;
+}
+
+html[data-theme="dark"] body:not(.login_admin) .tw-text-neutral-800,
+html[data-theme="dark"] body:not(.login_admin) .tw-text-neutral-700,
+html[data-theme="dark"] body:not(.login_admin) .text-dark {
+    color: var(--fn-text) !important;
+}
+
+html[data-theme="dark"] body:not(.login_admin) .tw-text-neutral-600,
+html[data-theme="dark"] body:not(.login_admin) .tw-text-neutral-500,
+html[data-theme="dark"] body:not(.login_admin) .tw-text-neutral-400 {
+    color: var(--fn-muted) !important;
+}
+
+html[data-theme="dark"] body:not(.login_admin) .tw-border-neutral-200,
+html[data-theme="dark"] body:not(.login_admin) .tw-border-neutral-300 {
+    border-color: var(--fn-border) !important;
+}
+
+html[data-theme="dark"] body:not(.login_admin) .close {
+    color: #fff;
+    text-shadow: none;
+    opacity: 0.7;
+}
+
+html[data-theme="dark"] body:not(.login_admin) .tox .tox-toolbar,
+html[data-theme="dark"] body:not(.login_admin) .tox .tox-toolbar__overflow,
+html[data-theme="dark"] body:not(.login_admin) .tox .tox-toolbar__primary {
+    background: var(--fn-surface-soft);
+}
+
+/* Motion: short, transform-only and interruptible */
+html.fn-ui-ready body:not(.login_admin) .content>.row:first-child,
+html.fn-ui-ready body:not(.login_admin) .content>.panel_s:first-child {
+    animation: fn-surface-enter 320ms var(--fn-ease) both;
+}
+
+html.fn-theme-ready body:not(.login_admin),
+html.fn-theme-ready body:not(.login_admin) #wrapper,
+html.fn-theme-ready body:not(.login_admin) #header,
+html.fn-theme-ready body:not(.login_admin) .panel_s>.panel-body,
+html.fn-theme-ready body:not(.login_admin) .panel-body,
+html.fn-theme-ready body:not(.login_admin) .form-control {
+    transition: color 180ms ease, background-color 180ms ease, border-color 180ms ease;
+}
+
+@keyframes fn-surface-enter {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Existing full-hide behavior */
+body.hide-sidebar:not(.show-sidebar) #menu {
+    transform: translateX(-105%);
+    margin-left: 0 !important;
+}
+
+body.hide-sidebar:not(.show-sidebar) #wrapper {
+    margin-left: 0;
+}
+
+[dir="rtl"] body.hide-sidebar:not(.show-sidebar) #menu {
+    transform: translateX(105%);
+    margin-right: 0 !important;
+}
+
+[dir="rtl"] body.hide-sidebar:not(.show-sidebar) #wrapper {
+    margin-right: 0;
+}
+
+/* Mobile drawer */
+@media (max-width: 768px) {
+
+    body:not(.login_admin) #wrapper,
+    body.page-small.show-sidebar:not(.login_admin) #wrapper,
+    [dir="rtl"] body:not(.login_admin) #wrapper {
+        margin-right: 0;
+        margin-left: 0;
+    }
+
+    body:not(.login_admin) #menu.sidebar {
+        width: min(88vw, 304px) !important;
+        padding-top: max(14px, env(safe-area-inset-top));
+        transform: translateX(-105%);
+        box-shadow: var(--fn-shadow-lg);
+    }
+
+    [dir="rtl"] body:not(.login_admin) #menu.sidebar {
+        transform: translateX(105%);
+    }
+
+    body.show-sidebar:not(.login_admin) #menu.sidebar {
+        transform: translateX(0);
+        margin: 0 !important;
+    }
+
+    body:not(.login_admin) .content {
+        min-width: 0;
+        padding: 16px 12px;
+    }
+
+    body:not(.login_admin) #header {
+        height: 58px;
+    }
+
+    body:not(.login_admin) #header .hide-menu {
+        margin: 10px 8px 0 !important;
+    }
+
+    body:not(.login_admin) #top_search {
+        flex: 1 1 auto;
+        max-width: none;
+        margin: 0 6px !important;
+    }
+
+    body:not(.login_admin) #top_search #search_input {
+        width: 100% !important;
+        height: 38px;
+        margin-top: 8px !important;
+    }
+
+    .fn-sidebar-collapse {
+        display: none;
+    }
+
+    /* Keep the mobile icon row on one baseline. */
+    body:not(.login_admin) #header .mobile-icon-menu {
+        display: inline-flex !important;
+        align-items: center;
+    }
+
+    body:not(.login_admin) #header .mobile-icon-menu>li {
+        display: inline-flex;
+        align-items: center;
+    }
+
+    .fn-mobile-theme {
+        display: inline-flex !important;
+        align-items: center;
+        margin-right: 2px;
+    }
+
+    /* Flat toggle sized to match the sibling bell/clock icons so it shares
+       their vertical center instead of dropping below the row. */
+    .fn-mobile-theme .fn-theme-toggle {
+        width: 30px;
+        height: 20px;
+        margin-top: 0;
+        padding: 0;
+        background: transparent;
+        border: 0;
+    }
+
+    .fn-mobile-theme .fn-theme-toggle svg {
+        width: 18px;
+        height: 18px;
+    }
+
+    .fn-mobile-theme .fn-theme-toggle:hover {
+        background: var(--fn-surface-soft);
+        border-radius: 8px;
+        transform: none;
+    }
+}
+
+@media (max-width: 480px) {
+    body:not(.login_admin) #top_search {
+        max-width: none;
+    }
+
+    body:not(.login_admin) #top_search #search_input {
+        height: 36px;
+    }
+
+    body:not(.login_admin) .panel_s>.panel-body,
+    body:not(.login_admin) .panel-body {
+        padding: 16px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    html.fn-ui-ready body:not(.login_admin) .content>.row:first-child,
+    html.fn-ui-ready body:not(.login_admin) .content>.panel_s:first-child {
+        animation: none;
+    }
+
+    body:not(.login_admin) *,
+    body:not(.login_admin) *::before,
+    body:not(.login_admin) *::after {
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+    }
+}
+
+
+/* Density and polish pass: desktop app renders at the requested 80% scale. */
+@media (min-width: 1024px) {
+    body:not(.login_admin) {
+        zoom: 0.8;
+        min-height: 125vh;
+    }
+
+    body:not(.login_admin) #menu.sidebar {
+        height: 125vh;
+        height: 125dvh;
+    }
+}
+
+/* Always-visible profile dock, including compact icon-rail mode. */
+body:not(.login_admin) #menu .sidebar-user-profile {
+    display: block !important;
+    visibility: visible !important;
+    min-height: 55px;
+    margin: 0 !important;
+    opacity: 1 !important;
+    position: absolute !important;
+    right: 12px;
+    bottom: max(12px, env(safe-area-inset-bottom));
+    left: 12px;
+    z-index: 20;
+}
+
+body:not(.login_admin) #menu #side-menu {
+    padding-bottom: 82px !important;
+}
+
+body:not(.login_admin) #menu .sidebar-user-profile>.profile,
+body:not(.login_admin) #menu .sidebar-user-profile>.profile>span {
+    width: 100%;
+}
+
+body:not(.login_admin) #menu .sidebar-user-profile>.profile>span {
+    display: flex !important;
+    align-items: center;
+}
+
+body:not(.login_admin) #menu .staff-profile-image-small {
+    display: block !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    background: var(--fn-surface-raised);
+    border: 2px solid var(--fn-surface);
+    box-shadow: 0 0 0 1px var(--fn-border);
+}
+
+body:not(.login_admin) #menu .sidebar-user-profile>.profile::after {
+    content: "";
+    position: absolute;
+    left: 36px;
+    bottom: 8px;
+    width: 8px;
+    height: 8px;
+    background: #22c55e;
+    border: 2px solid var(--fn-surface-soft);
+    border-radius: 50%;
+}
+
+html[data-sidebar="compact"] body:not(.login_admin) #menu .sidebar-user-profile {
+    min-height: 54px;
+}
+
+html[data-sidebar="compact"] body:not(.login_admin) #menu .sidebar-user-profile>.profile>span {
+    justify-content: center;
+}
+
+html[data-sidebar="compact"] body:not(.login_admin) #menu .sidebar-user-profile>.profile::after {
+    left: calc(50% + 7px);
+}
+
+/* Stronger collapse affordance for expanded and compact sidebar states. */
+.fn-sidebar-collapse {
+    z-index: 8;
+    width: 34px;
+    height: 34px;
+    flex-basis: 34px;
+    color: var(--fn-text-soft);
+    background: var(--fn-surface-raised);
+    border-color: var(--fn-border-strong);
+    box-shadow: 0 5px 14px rgba(16, 24, 40, 0.12);
+    touch-action: manipulation;
+}
+
+.fn-sidebar-collapse:hover,
+.fn-sidebar-collapse:focus-visible {
+    color: #fff;
+    background: var(--fn-brand);
+    border-color: var(--fn-brand);
+    transform: scale(1.06);
+}
+
+.fn-sidebar-collapse svg {
+    width: 17px;
+    height: 17px;
+    transition: transform 220ms var(--fn-ease);
+}
+
+@media (min-width: 769px) {
+    html[data-sidebar="compact"] body:not(.login_admin) #menu.sidebar .fn-sidebar-collapse {
+        top: 16px;
+        right: -17px;
+    }
+
+    html[dir="rtl"][data-sidebar="compact"] body:not(.login_admin) #menu.sidebar .fn-sidebar-collapse {
+        right: auto;
+        left: -17px;
+    }
+}
+
+/* Compact neutral dashboard grip: two columns × three rows, no icon font. */
+body.dashboard .panel_s>.panel-body:has(> .widget-dragger) {
+    overflow: visible !important;
+}
+
+body.dashboard .widget-dragger {
+    position: absolute;
+    top: 12px;
+    left: -8px;
+    width: 16px;
+    height: 26px;
+    display: grid !important;
+    place-items: center;
+    color: #a7afba !important;
+    background: #ffffff !important;
+    border: 1px solid #dfe3e9 !important;
+    border-radius: 999px;
+    box-shadow: 0 2px 6px rgba(16, 24, 40, 0.07);
+    cursor: grab;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    z-index: 12;
+    transform: translateX(-4px) scale(0.96);
+    transition: opacity 150ms ease, color 150ms ease, border-color 150ms ease, box-shadow 150ms ease, transform 150ms ease, visibility 0s linear 150ms;
+}
+
+body.dashboard .widget:hover .widget-dragger,
+body.dashboard .widget:focus-within .widget-dragger {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transform: none;
+    transition-delay: 0s;
+}
+
+body.dashboard .widget-dragger::before {
+    content: "";
+    width: 7px;
+    height: 13px;
+    display: block;
+    background-image: radial-gradient(circle, currentColor 0.9px, transparent 1.1px);
+    background-position: 0 0;
+    background-size: 3.5px 4.5px;
+}
+
+/* Keep the visible capsule compact while preserving an easy grab target. */
+body.dashboard .widget-dragger::after {
+    content: "";
+    position: absolute;
+    inset: -7px -6px;
+    background: transparent;
+}
+
+body.dashboard .widget-dragger:hover,
+body.dashboard .widget-dragger:focus-visible {
+    color: #7d8795 !important;
+    background: #ffffff !important;
+    border-color: #d4d9e1 !important;
+    box-shadow: 0 3px 8px rgba(16, 24, 40, 0.1);
+    opacity: 1;
+    transform: none;
+}
+
+body.dashboard .widget-dragger:active {
+    cursor: grabbing;
+    transform: scale(0.97);
+}
+
+html[data-theme="dark"] body.dashboard .widget-dragger,
+html[data-theme="dark"] body.dashboard .widget-dragger:hover,
+html[data-theme="dark"] body.dashboard .widget-dragger:focus-visible {
+    color: #8f99a8 !important;
+    background: #1b1f26 !important;
+    border-color: #343b47 !important;
+    box-shadow: 0 4px 11px rgba(0, 0, 0, 0.28);
+}
+
+body.mobile.dashboard .widget-dragger {
+    display: none !important;
+}
+
+/* Smooth, inexpensive menu entrance and icon feedback. */
+html.fn-ui-ready body:not(.login_admin) #side-menu>li {
+    animation: fn-menu-enter 240ms var(--fn-ease) both;
+}
+
+html.fn-ui-ready body:not(.login_admin) #side-menu>li:nth-child(2) {
+    animation-delay: 18ms;
+}
+
+html.fn-ui-ready body:not(.login_admin) #side-menu>li:nth-child(3) {
+    animation-delay: 36ms;
+}
+
+html.fn-ui-ready body:not(.login_admin) #side-menu>li:nth-child(4) {
+    animation-delay: 54ms;
+}
+
+html.fn-ui-ready body:not(.login_admin) #side-menu>li:nth-child(5) {
+    animation-delay: 72ms;
+}
+
+html.fn-ui-ready body:not(.login_admin) #side-menu>li:nth-child(n+6) {
+    animation-delay: 90ms;
+}
+
+body:not(.login_admin) .sidebar ul.nav li a:hover i.menu-icon,
+body:not(.login_admin) .sidebar ul.nav li a:focus i.menu-icon {
+    transform: scale(1.08);
+}
+
+body:not(.login_admin) .sidebar ul.nav li a i.menu-icon {
+    transition: color 160ms ease, transform 160ms var(--fn-ease);
+}
+
+@keyframes fn-menu-enter {
+    from {
+        opacity: 0;
+        transform: translateX(-5px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+[dir="rtl"] html.fn-ui-ready body:not(.login_admin) #side-menu>li {
+    animation-name: fn-menu-enter-rtl;
+}
+
+@keyframes fn-menu-enter-rtl {
+    from {
+        opacity: 0;
+        transform: translateX(5px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@media (max-width: 1023px) {
+    body:not(.login_admin) {
+        zoom: 1;
+        min-height: 100%;
+    }
+
+    body:not(.login_admin) #menu.sidebar {
+        height: 100vh;
+        height: 100dvh;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html.fn-ui-ready body:not(.login_admin) #side-menu>li {
+        animation: none !important;
+    }
+}
+
+
+/* Final viewport lock: defeat legacy mainWrapperHeightFix() document-height writes. */
+html.fn-ui-booting body:not(.login_admin) {
+    visibility: hidden !important;
+}
+
+body:not(.login_admin) #menu.sidebar {
+    height: 100vh !important;
+    height: 100dvh !important;
+    min-height: 100vh !important;
+    min-height: 100dvh !important;
+    max-height: 100vh !important;
+    max-height: 100dvh !important;
+}
+
+@media (min-width: 1024px) {
+    body:not(.login_admin) #menu.sidebar {
+        height: 125vh !important;
+        height: 125dvh !important;
+        min-height: 125vh !important;
+        min-height: 125dvh !important;
+        max-height: 125vh !important;
+        max-height: 125dvh !important;
+    }
+}
+
+@media (max-width: 1023px) {
+    body:not(.login_admin) #menu.sidebar {
+        height: 100vh !important;
+        height: 100dvh !important;
+        min-height: 100vh !important;
+        min-height: 100dvh !important;
+        max-height: 100vh !important;
+        max-height: 100dvh !important;
+    }
+}
+
+
+/* Compact sidebar flyout: labels and nested links remain usable in icon-rail mode. */
+.fn-sidebar-flyout {
+    position: fixed;
+    z-index: 1400;
+    min-width: 226px;
+    max-width: 280px;
+    padding: 8px;
+    color: var(--fn-text);
+    background: var(--fn-surface-raised);
+    border: 1px solid var(--fn-border);
+    border-radius: 13px;
+    box-shadow: var(--fn-shadow-lg);
+    opacity: 0;
+    pointer-events: none;
+    transform: translateX(-5px) scale(0.98);
+    transform-origin: left center;
+    transition: opacity 140ms ease, transform 160ms var(--fn-ease);
+}
+
+.fn-sidebar-flyout.is-visible {
+    opacity: 1;
+    pointer-events: auto;
+    transform: translateX(0) scale(1);
+}
+
+.fn-sidebar-flyout::before {
+    content: "";
+    position: absolute;
+    top: 18px;
+    left: -5px;
+    width: 9px;
+    height: 9px;
+    background: var(--fn-surface-raised);
+    border-bottom: 1px solid var(--fn-border);
+    border-left: 1px solid var(--fn-border);
+    transform: rotate(45deg);
+}
+
+[dir="rtl"] .fn-sidebar-flyout {
+    transform: translateX(5px) scale(0.98);
+    transform-origin: right center;
+}
+
+[dir="rtl"] .fn-sidebar-flyout.is-visible {
+    transform: translateX(0) scale(1);
+}
+
+[dir="rtl"] .fn-sidebar-flyout::before {
+    right: -5px;
+    left: auto;
+    border: 0;
+    border-top: 1px solid var(--fn-border);
+    border-right: 1px solid var(--fn-border);
+}
+
+.fn-sidebar-flyout-title,
+.fn-sidebar-flyout-link {
+    min-height: 40px;
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    margin: 0 0 4px;
+    padding: 9px 11px;
+    overflow: hidden;
+    color: var(--fn-text) !important;
+    background: var(--fn-surface-soft);
+    border-radius: 9px;
+    font-size: 13px;
+    font-weight: 700;
+    line-height: 1.25;
+    text-decoration: none !important;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.fn-sidebar-flyout-link {
+    margin: 0;
+}
+
+.fn-sidebar-flyout-link:hover,
+.fn-sidebar-flyout-link:focus {
+    color: var(--fn-brand) !important;
+}
+
+.fn-sidebar-flyout .nav-second-level {
+    position: static !important;
+    width: auto !important;
+    display: block !important;
+    margin: 0 !important;
+    padding: 2px 0 0 !important;
+    overflow: visible !important;
+    background: transparent !important;
+    border: 0 !important;
+    box-shadow: none !important;
+}
+
+.fn-sidebar-flyout .nav-second-level>li {
+    display: block !important;
+    margin: 2px 0;
+}
+
+.fn-sidebar-flyout .nav-second-level>li>a {
+    min-height: 36px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 11px !important;
+    color: var(--fn-text-soft) !important;
+    background: transparent !important;
+    border: 0 !important;
+    border-radius: 9px !important;
+    box-shadow: none !important;
+    font-size: 12px;
+    font-weight: 600;
+    text-decoration: none !important;
+    transition: color 140ms ease, background 140ms ease, transform 140ms ease;
+}
+
+.fn-sidebar-flyout .nav-second-level>li>a:hover,
+.fn-sidebar-flyout .nav-second-level>li>a:focus,
+.fn-sidebar-flyout .nav-second-level>li.active>a {
+    color: var(--fn-text) !important;
+    background: var(--fn-sidebar-hover) !important;
+    transform: translateX(2px);
+}
+
+html[data-theme="dark"] .fn-sidebar-flyout {
+    background: #111318;
+    border-color: #303640;
+    box-shadow: 0 22px 56px rgba(0, 0, 0, 0.48);
+}
+
+html[data-theme="dark"] .fn-sidebar-flyout::before {
+    background: #111318;
+}
+
+@media (max-width: 768px) {
+    .fn-sidebar-flyout {
+        display: none !important;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .fn-sidebar-flyout {
+        transition: none !important;
+    }
+}
+
+
+/* Authoritative fixed admin shell: stable across route height, zoom and overflow. */
+:root {
+    --fn-header-height: 64px;
+}
+
+html {
+    min-height: 100%;
+    height: auto;
+}
+
+body:not(.login_admin) {
+    min-height: 100%;
+    height: auto;
+    overflow-x: clip;
+}
+
+body:not(.login_admin) #header {
+    position: fixed !important;
+    top: 0;
+    right: 0;
+    left: var(--fn-sidebar-width);
+    z-index: 105;
+    box-sizing: border-box;
+    width: auto;
+    height: var(--fn-header-height);
+    margin: 0 !important;
+    transition: left 240ms var(--fn-ease), right 240ms var(--fn-ease), background-color 180ms ease, border-color 180ms ease;
+}
+
+body:not(.login_admin) #wrapper {
+    margin-top: var(--fn-header-height) !important;
+}
+
+body:not(.login_admin) #header nav,
+body:not(.login_admin) #header nav>.tw-flex,
+body:not(.login_admin) #header nav>.tw-flex>div,
+body:not(.login_admin) #top_search {
+    min-width: 0;
+}
+
+body:not(.login_admin) #header nav>.tw-flex {
+    height: 100%;
+    align-items: center;
+}
+
+body:not(.login_admin) #top_search {
+    width: clamp(160px, 30vw, 350px);
+}
+
+body:not(.login_admin) #top_search #search_input {
+    width: 100% !important;
+    max-width: 100%;
+}
+
+@media (min-width: 769px) {
+    html[data-sidebar="expanded"] body:not(.login_admin) #header {
+        right: 0;
+        left: var(--fn-sidebar-width);
+    }
+
+    html[data-sidebar="compact"] body:not(.login_admin) #header {
+        right: 0;
+        left: var(--fn-sidebar-compact);
+    }
+
+    html[dir="rtl"][data-sidebar="expanded"] body:not(.login_admin) #header {
+        right: var(--fn-sidebar-width);
+        left: 0;
+    }
+
+    html[dir="rtl"][data-sidebar="compact"] body:not(.login_admin) #header {
+        right: var(--fn-sidebar-compact);
+        left: 0;
+    }
+
+    body.hide-sidebar:not(.show-sidebar):not(.login_admin) #header {
+        left: 0;
+    }
+
+    [dir="rtl"] body.hide-sidebar:not(.show-sidebar):not(.login_admin) #header {
+        right: 0;
+        left: 0;
+    }
+}
+
+/* Tablet: preserve the desktop rail while allowing the header to compress. */
+@media (min-width: 769px) and (max-width: 1023px) {
+    body:not(.login_admin) #header .hide-menu {
+        margin-right: 8px !important;
+        margin-left: 8px !important;
+    }
+
+    body:not(.login_admin) #top_search {
+        width: clamp(150px, 26vw, 280px);
+        margin-right: 6px !important;
+        margin-left: 6px !important;
+    }
+
+    body:not(.login_admin) #header .navbar-right {
+        display: flex;
+        align-items: center;
+        float: none !important;
+        white-space: nowrap;
+    }
+
+    body:not(.login_admin) #header .navbar-right>li>a {
+        padding-right: 9px;
+        padding-left: 9px;
+    }
+
+    body:not(.login_admin) #header .navbar-right>li>a>span>span {
+        display: none;
+    }
+}
+
+/* Phone and narrow tablet: full-width fixed header and flex-safe controls. */
+@media (max-width: 768px) {
+    :root {
+        --fn-header-height: 58px;
+    }
+
+    body:not(.login_admin) #header {
+        right: 0 !important;
+        left: 0 !important;
+        display: flex;
+        align-items: center;
+        width: 100%;
+        padding-right: max(4px, env(safe-area-inset-right));
+        padding-left: max(4px, env(safe-area-inset-left));
+    }
+
+    body:not(.login_admin) #header .hide-menu {
+        float: none !important;
+        flex: 0 0 38px;
+        margin: 0 4px !important;
+    }
+
+    body:not(.login_admin) #header nav {
+        min-width: 0;
+        height: 100%;
+        flex: 1 1 auto;
+    }
+
+    body:not(.login_admin) #header nav>.tw-flex {
+        gap: 0;
+    }
+
+    body:not(.login_admin) #header nav>.tw-flex>div:nth-child(2) {
+        min-width: 0;
+        flex: 1 1 auto !important;
+    }
+
+    body:not(.login_admin) #top_search {
+        min-width: 80px;
+        width: auto;
+        max-width: none;
+        flex: 1 1 auto;
+        margin: 0 4px !important;
+    }
+
+    body:not(.login_admin) #top_search #search_input {
+        height: 38px;
+        margin: 0 !important;
+    }
+
+    body:not(.login_admin) #top_search_button {
+        top: 1px !important;
+    }
+
+    body:not(.login_admin) #header .mobile-menu {
+        min-width: 0;
+        display: flex;
+        align-items: center;
+        flex: 0 0 auto;
+        margin-right: 0 !important;
+        margin-left: 0 !important;
+    }
+
+    body:not(.login_admin) #header .mobile-icon-menu {
+        height: 38px;
+        margin: 0 !important;
+        padding: 0;
+    }
+
+    body:not(.login_admin) #header .mobile-menu-toggle {
+        min-width: 32px;
+        height: 38px;
+        margin: 0 2px !important;
+        padding: 0 5px;
+    }
+}
+
+@media (max-width: 360px) {
+    body:not(.login_admin) #header {
+        padding-right: 2px;
+        padding-left: 2px;
+    }
+
+    body:not(.login_admin) #header .hide-menu {
+        width: 34px;
+        flex-basis: 34px;
+        margin: 0 2px !important;
+    }
+
+    body:not(.login_admin) #top_search {
+        min-width: 68px;
+        margin: 0 2px !important;
+    }
+
+    body:not(.login_admin) #top_search #search_input {
+        height: 36px;
+        font-size: 12px;
+    }
+
+    body:not(.login_admin) #header .mobile-menu-toggle {
+        min-width: 28px;
+        margin: 0 !important;
+    }
+}
+
+
+/* --------------------------------------------------------------------------
+   Setup (customizer) menu.
+
+   The setup panel and the primary sidebar are body-level siblings that both
+   pin to left:0. In compact mode the collapsed icon rail (z-index:110) paints
+   over the setup panel (z-index:9), so its left edge/labels get clipped behind
+   the rail. Dock the panel immediately beside the rail instead of underneath
+   it, in both expanded and compact states. Desktop only — the mobile drawer
+   keeps its native full-width behavior.
+   -------------------------------------------------------------------------- */
+@media (min-width: 769px) {
+    body:not(.login_admin) #setup-menu-wrapper {
+        position: fixed;
+        top: 0;
+        bottom: 0;
+        left: var(--fn-sidebar-width);
+        width: 260px !important;
+        min-height: 100vh !important;
+        padding-left: 0;
+        padding-right: 0;
+        z-index: 100;
+        background: var(--fn-surface);
+        border-right: 1px solid var(--fn-border);
+        box-shadow: 16px 0 36px rgba(16, 24, 40, 0.12);
+        transition: left 240ms var(--fn-ease);
+    }
+
+    html[data-sidebar="compact"] body:not(.login_admin) #setup-menu-wrapper {
+        left: var(--fn-sidebar-compact);
+    }
+
+    /* Reserve real layout space while Setup is open; never cover page content. */
+    html[data-sidebar="expanded"] body.fn-setup-open:not(.login_admin) #wrapper {
+        margin-left: calc(var(--fn-sidebar-width) + 260px) !important;
+    }
+
+    html[data-sidebar="compact"] body.fn-setup-open:not(.login_admin) #wrapper {
+        margin-left: calc(var(--fn-sidebar-compact) + 260px) !important;
+    }
+
+    [dir="rtl"] body:not(.login_admin) #setup-menu-wrapper {
+        left: auto;
+        right: var(--fn-sidebar-width);
+        border-right: 0;
+        border-left: 1px solid var(--fn-border);
+        box-shadow: -16px 0 36px rgba(16, 24, 40, 0.12);
+    }
+
+    html[dir="rtl"][data-sidebar="compact"] body:not(.login_admin) #setup-menu-wrapper {
+        left: auto;
+        right: var(--fn-sidebar-compact);
+    }
+
+    html[dir="rtl"][data-sidebar="expanded"] body.fn-setup-open:not(.login_admin) #wrapper {
+        margin-right: calc(var(--fn-sidebar-width) + 260px) !important;
+        margin-left: 0 !important;
+    }
+
+    html[dir="rtl"][data-sidebar="compact"] body.fn-setup-open:not(.login_admin) #wrapper {
+        margin-right: calc(var(--fn-sidebar-compact) + 260px) !important;
+        margin-left: 0 !important;
+    }
+
+    body:not(.login_admin) #setup-menu-wrapper>ul#setup-menu {
+        padding-left: 6px;
+        padding-right: 7px;
+    }
+}
+
+/* --------------------------------------------------------------------------
+   Setup (customizer) menu — MOBILE.
+
+   On phones the setup panel previously kept its low z-index (9) and no drawer
+   styling, so the open primary-sidebar drawer (z-index 110) painted over it and
+   it appeared "missing". Promote the setup panel to a dedicated top-layer drawer
+   with its own dimmed backdrop, and (via JS) close the main menu when it opens.
+   -------------------------------------------------------------------------- */
+#fn-setup-backdrop {
+    display: none;
+}
+
+@media (max-width: 768px) {
+    body.fn-setup-open:not(.login_admin) {
+        overflow: hidden;
+    }
+
+    /* A modal drawer is the only usable mobile pattern: keep the page fixed,
+       close the primary drawer, and expose only the Setup panel + backdrop. */
+    body.fn-setup-open:not(.login_admin) #wrapper {
+        margin-right: 0 !important;
+        margin-left: 0 !important;
+        transform: none !important;
+    }
+
+    body.fn-setup-open:not(.login_admin) #menu.sidebar {
+        transform: translateX(-105%) !important;
+        pointer-events: none;
+    }
+
+    [dir="rtl"] body.fn-setup-open:not(.login_admin) #menu.sidebar {
+        transform: translateX(105%) !important;
+    }
+
+    body:not(.login_admin) #setup-menu-wrapper {
+        position: fixed;
+        inset: 0 auto 0 0;
+        width: min(90vw, 340px) !important;
+        height: 100vh;
+        height: 100dvh;
+        min-height: 100vh !important;
+        padding: max(0px, env(safe-area-inset-top)) 0 0 !important;
+        z-index: 1300;
+        overflow-y: auto;
+        overscroll-behavior: contain;
+        color: var(--fn-text);
+        background: var(--fn-surface);
+        border-right: 1px solid var(--fn-border);
+        box-shadow: var(--fn-shadow-lg);
+    }
+
+    [dir="rtl"] body:not(.login_admin) #setup-menu-wrapper {
+        inset: 0 0 0 auto;
+        border-right: 0;
+        border-left: 1px solid var(--fn-border);
+    }
+
+    body:not(.login_admin) #setup-menu-wrapper>ul#setup-menu {
+        margin-top: 6px !important;
+        padding: 0 10px 24px;
+    }
+
+    body:not(.login_admin) #setup-menu-wrapper .customizer-heading {
+        font-size: 15px;
+    }
+
+    body:not(.login_admin) #setup-menu-wrapper .close-customizer {
+        width: 34px;
+        height: 34px;
+        display: inline-grid;
+        place-items: center;
+        color: var(--fn-text-soft);
+        background: var(--fn-surface-soft);
+        border-radius: 10px;
+        font-size: 15px;
+    }
+
+    #fn-setup-backdrop {
+        display: block;
+        position: fixed;
+        inset: 0;
+        z-index: 1290;
+        background: rgba(9, 10, 12, 0.55);
+        -webkit-backdrop-filter: blur(2px);
+        backdrop-filter: blur(2px);
+        opacity: 0;
+        visibility: hidden;
+        transition: opacity 220ms var(--fn-ease), visibility 220ms var(--fn-ease);
+    }
+
+    #fn-setup-backdrop.fn-visible {
+        opacity: 1;
+        visibility: visible;
+    }
+}
+
+@media (max-width: 768px) and (prefers-reduced-motion: reduce) {
+    #fn-setup-backdrop {
+        transition: none;
+    }
+}

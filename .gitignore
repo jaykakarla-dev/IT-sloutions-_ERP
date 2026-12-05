@@ -1,0 +1,77 @@
+# --- Local dev tooling / artifacts ---
+_server_router.php
+_live_browser.py
+*.log
+
+# --- Runtime-generated files ---
+temp/sessions/*
+!temp/sessions/index.html
+application/logs/*.php
+application/cache/*
+!application/cache/index.html
+
+# --- Database backups (contain real customer data - keep OUT of git) ---
+backups/*.zip
+backups/_extracted/
+
+# --- Kiro / agent skills & tooling (not part of the app) ---
+.kiro/
+.agents/
+
+# --- Node / build tooling ---
+node_modules/
+
+# --- Editors / OS ---
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Local dependencies, build output, configuration and credentials
+node_modules/
+dist/
+dist-test/
+.env
+.env.*
+!.env.example
+*.log
+*.tsbuildinfo
+*.pem
+*.key
+*.pfx
+*.jks
+/uploads/**
+!/uploads/**/
+!/uploads/**/index.html
+!/uploads/**/.htaccess
+/media/**
+!/media/**/
+!/media/**/index.html
+!/media/**/.htaccess
+/backups/**
+!/backups/**/
+!/backups/**/index.html
+!/backups/**/.htaccess
+/temp/**
+!/temp/**/
+!/temp/**/index.html
+!/temp/**/.htaccess
+/application/cache/**
+!/application/cache/**/
+!/application/cache/**/index.html
+!/application/cache/**/.htaccess
+/application/logs/**
+!/application/logs/**/
+!/application/logs/**/index.html
+!/application/logs/**/.htaccess
+
+!/application/vendor/instamojo/instamojo-php/src/cacert.pem
+
+!/application/vendor/instamojo/instamojo-php/src/cacert.pem
+
+!/application/vendor/authorizenet/authorizenet/lib/ssl/cert.pem
+
+!/application/vendor/paragonie/random_compat/dist/
+!/application/vendor/paragonie/random_compat/dist/*
+/modules/accounting/uploads/import_item_error/*
+!/modules/accounting/uploads/import_item_error/index.html

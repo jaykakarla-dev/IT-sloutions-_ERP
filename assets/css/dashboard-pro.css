@@ -1,0 +1,856 @@
+/* Falconova Sales — premium dashboard layer. Scoped to the dashboard only. */
+body.dashboard #wrapper .content {
+    --fd-red: #ed1c24;
+    --fd-red-dark: #c9141b;
+    --fd-ink: #101216;
+    --fd-copy: #20242c;
+    --fd-muted: #6e7685;
+    --fd-line: #e7e9ee;
+    --fd-soft: #f5f6f8;
+    --fd-card: #ffffff;
+    --fd-radius: 22px;
+    --fd-shadow: 0 1px 2px rgba(16, 18, 22, .04), 0 16px 38px rgba(16, 18, 22, .07);
+    --fd-shadow-hover: 0 2px 4px rgba(16, 18, 22, .05), 0 22px 52px rgba(16, 18, 22, .11);
+    min-height: calc(100vh - 64px);
+    padding: 22px 24px 36px;
+    overflow-x: hidden;
+    color: var(--fd-copy);
+    background:
+        radial-gradient(circle at 92% 0, rgba(237, 28, 36, .075), transparent 29rem),
+        linear-gradient(180deg, #f9fafb 0, #f3f5f8 100%);
+    font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+body.dashboard #wrapper .content>.row {
+    margin-right: -9px;
+    margin-left: -9px;
+}
+
+body.dashboard #wrapper .content>.row>[class*="col-"] {
+    padding-right: 9px;
+    padding-left: 9px;
+}
+
+body.dashboard [data-container] {
+    min-width: 0;
+}
+
+body.dashboard .widget {
+    position: relative;
+    margin-bottom: 18px;
+}
+
+/* Command bar */
+body.dashboard .fnva-actions {
+    position: relative;
+    gap: 14px !important;
+    margin: 0 0 18px !important;
+    padding: 12px !important;
+    overflow: hidden;
+    background: rgba(255, 255, 255, .9) !important;
+    border: 1px solid rgba(255, 255, 255, .95) !important;
+    border-radius: 18px !important;
+    box-shadow: var(--fd-shadow) !important;
+    backdrop-filter: blur(16px);
+}
+
+body.dashboard .fnva-actions::before {
+    width: 4px;
+    content: "";
+    align-self: stretch;
+    flex: 0 0 4px;
+    background: linear-gradient(180deg, #ff4b51, var(--fd-red));
+    border-radius: 999px;
+}
+
+body.dashboard .fnva-actions-label {
+    color: #727986 !important;
+    font-size: 10px !important;
+    letter-spacing: .14em !important;
+}
+
+body.dashboard .fnva-actions-list {
+    gap: 8px !important;
+}
+
+body.dashboard .fnva-action {
+    min-height: 40px;
+    padding: 9px 14px !important;
+    color: #303640 !important;
+    background: #f5f6f8 !important;
+    border: 1px solid #ebedf1 !important;
+    border-radius: 12px !important;
+    box-shadow: none !important;
+    font-size: 13px !important;
+    transition: color 180ms ease, background 180ms ease, border-color 180ms ease, transform 180ms ease !important;
+}
+
+body.dashboard .fnva-action:hover,
+body.dashboard .fnva-action:focus-visible {
+    color: #fff !important;
+    background: var(--fd-ink) !important;
+    border-color: var(--fd-ink) !important;
+    transform: translateY(-1px) !important;
+}
+
+body.dashboard .fnva-action .fnva-action-icon {
+    color: var(--fd-red) !important;
+}
+
+body.dashboard .fnva-action:hover .fnva-action-icon,
+body.dashboard .fnva-action:focus-visible .fnva-action-icon {
+    color: #fff !important;
+}
+
+/* Widget surfaces */
+body.dashboard .panel_s {
+    overflow: visible;
+    background: var(--fd-card) !important;
+    border: 1px solid rgba(224, 227, 233, .9) !important;
+    border-radius: var(--fd-radius) !important;
+    box-shadow: var(--fd-shadow) !important;
+    transition: border-color 220ms ease, box-shadow 220ms ease, transform 220ms cubic-bezier(.2, .8, .2, 1) !important;
+}
+
+body.dashboard .panel_s:hover {
+    border-color: rgba(237, 28, 36, .2) !important;
+    box-shadow: var(--fd-shadow-hover) !important;
+    transform: translateY(-2px) !important;
+}
+
+body.dashboard .panel_s>.panel-body {
+    overflow: hidden;
+    padding: 20px !important;
+    background: transparent !important;
+    border: 0 !important;
+    border-radius: inherit !important;
+    box-shadow: none !important;
+}
+
+body.dashboard .panel_s hr {
+    margin-top: 16px;
+    margin-bottom: 18px;
+    border-color: #eceef2 !important;
+}
+
+body.dashboard .panel_s p.tw-font-semibold,
+body.dashboard .panel_s .panel-title,
+body.dashboard .panel_s ._dashboard_heading,
+body.dashboard .panel-full-width-heading>h4 {
+    color: var(--fd-ink) !important;
+    font-size: 14px;
+    font-weight: 720 !important;
+    letter-spacing: -.015em;
+}
+
+body.dashboard .panel_s p.tw-font-semibold svg {
+    width: 20px !important;
+    height: 20px !important;
+    color: var(--fd-red) !important;
+}
+
+/* Compact neutral dashboard grip; intentionally independent of brand accents. */
+body.dashboard .widget-dragger {
+    top: 12px;
+    left: -8px;
+    width: 16px;
+    height: 26px;
+    display: grid;
+    place-items: center;
+    color: #a7afba !important;
+    background: #ffffff !important;
+    border: 1px solid #dfe3e9 !important;
+    border-radius: 999px;
+    box-shadow: 0 2px 6px rgba(16, 24, 40, .07);
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transform: translateX(-4px) scale(.96);
+    cursor: grab;
+    transition: opacity 150ms ease, color 150ms ease, box-shadow 150ms ease, transform 150ms ease, visibility 0s linear 150ms;
+}
+
+body.dashboard .widget:hover .widget-dragger,
+body.dashboard .widget:focus-within .widget-dragger {
+    color: #8d96a3 !important;
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transform: none;
+    transition-delay: 0s;
+}
+
+body.dashboard .widget-dragger:hover {
+    color: #7d8795 !important;
+    border-color: #d4d9e1 !important;
+    box-shadow: 0 3px 8px rgba(16, 24, 40, .1);
+}
+
+body.dashboard .widget-dragger:active {
+    cursor: grabbing;
+    transform: scale(.97);
+}
+
+body.dashboard .placeholder-dashboard-widgets {
+    min-height: 150px;
+    background: rgba(237, 28, 36, .035);
+    border: 2px dashed rgba(237, 28, 36, .3);
+    border-radius: var(--fd-radius);
+}
+
+/* KPI bento cards */
+body.dashboard .quick-stats-invoices,
+body.dashboard .quick-stats-leads,
+body.dashboard .quick-stats-projects,
+body.dashboard .quick-stats-tasks {
+    margin-bottom: 12px !important;
+}
+
+body.dashboard .top_stats_wrapper {
+    min-height: 116px;
+    display: flex;
+    position: relative;
+    flex-direction: column;
+    justify-content: center;
+    padding: 22px 20px 18px !important;
+    overflow: hidden;
+    background: #fff !important;
+    border: 1px solid #e6e8ed !important;
+    border-radius: 19px !important;
+    box-shadow: 0 10px 30px rgba(16, 18, 22, .055) !important;
+}
+
+body.dashboard .top_stats_wrapper::before {
+    width: 4px !important;
+    height: 100% !important;
+    inset: 0 auto 0 0 !important;
+    background: var(--fd-red) !important;
+    transform: none !important;
+}
+
+body.dashboard .top_stats_wrapper::after {
+    width: 92px;
+    height: 92px;
+    position: absolute;
+    right: -46px;
+    bottom: -52px;
+    content: "";
+    background: radial-gradient(circle, rgba(237, 28, 36, .12), transparent 68%);
+    border-radius: 50%;
+    pointer-events: none;
+}
+
+body.dashboard .quick-stats-leads .top_stats_wrapper::before {
+    background: #f59e0b !important;
+}
+
+body.dashboard .quick-stats-projects .top_stats_wrapper::before {
+    background: #7c3aed !important;
+}
+
+body.dashboard .quick-stats-tasks .top_stats_wrapper::before {
+    background: #111827 !important;
+}
+
+body.dashboard .top_stats_wrapper>div:first-of-type {
+    align-items: flex-start !important;
+}
+
+body.dashboard .top_stats_wrapper svg {
+    width: 36px !important;
+    height: 36px !important;
+    margin-right: 11px !important;
+    padding: 8px;
+    color: var(--fd-red) !important;
+    background: rgba(237, 28, 36, .08);
+    border-radius: 11px;
+}
+
+body.dashboard .quick-stats-leads .top_stats_wrapper svg {
+    color: #b86f00 !important;
+    background: rgba(245, 158, 11, .11);
+}
+
+body.dashboard .quick-stats-projects .top_stats_wrapper svg {
+    color: #6d28d9 !important;
+    background: rgba(124, 58, 237, .09);
+}
+
+body.dashboard .quick-stats-tasks .top_stats_wrapper svg {
+    color: #111827 !important;
+    background: rgba(17, 24, 39, .07);
+}
+
+body.dashboard .top_stats_wrapper .tw-font-medium {
+    align-items: flex-start !important;
+    color: #707784 !important;
+    font-size: 12px;
+    font-weight: 650 !important;
+    line-height: 1.35;
+}
+
+body.dashboard .top_stats_wrapper .tw-font-semibold {
+    color: var(--fd-ink) !important;
+    font-size: 19px;
+    font-weight: 780 !important;
+    letter-spacing: -.04em;
+}
+
+body.dashboard .progress {
+    height: 6px !important;
+    overflow: visible;
+    background: #eceef2 !important;
+    border-radius: 999px !important;
+    box-shadow: none !important;
+}
+
+body.dashboard .progress-bar {
+    min-width: 3px;
+    background: linear-gradient(90deg, var(--fd-red-dark), #ff4b51) !important;
+    border-radius: 999px !important;
+    box-shadow: 0 2px 8px rgba(237, 28, 36, .24);
+}
+
+body.dashboard .progress-bar-success {
+    background: linear-gradient(90deg, #079669, #34d399) !important;
+    box-shadow: 0 2px 8px rgba(16, 185, 129, .2);
+}
+
+body.dashboard .progress-bar-warning {
+    background: linear-gradient(90deg, #d97706, #fbbf24) !important;
+}
+
+body.dashboard .progress-bar-default {
+    background: linear-gradient(90deg, #303640, #687083) !important;
+    box-shadow: none;
+}
+
+/* Premium chart cards */
+body.dashboard .fnva-chart-panel>.panel-body {
+    padding: 0 !important;
+}
+
+body.dashboard .fnva-chart-header {
+    min-height: 70px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 18px 20px 14px;
+    border-bottom: 1px solid #eceef2;
+}
+
+body.dashboard .fnva-chart-icon {
+    width: 38px;
+    height: 38px;
+    display: grid;
+    place-items: center;
+    flex: 0 0 38px;
+    color: #fff;
+    background: linear-gradient(145deg, #ff454b, var(--fd-red-dark));
+    border-radius: 12px;
+    box-shadow: 0 8px 18px rgba(237, 28, 36, .22);
+}
+
+body.dashboard .fnva-chart-icon svg {
+    width: 19px;
+    height: 19px;
+}
+
+body.dashboard .fnva-chart-heading {
+    min-width: 0;
+    margin: 0;
+    color: var(--fd-ink);
+    font-size: 14px;
+    font-weight: 750;
+    line-height: 1.35;
+    letter-spacing: -.02em;
+}
+
+body.dashboard .fnva-chart-kicker {
+    display: block;
+    margin-bottom: 3px;
+    color: var(--fd-red);
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+}
+
+body.dashboard .fnva-donut-stage {
+    height: 300px;
+    position: relative;
+    padding: 18px 18px 12px;
+}
+
+body.dashboard .fnva-donut-stage canvas {
+    width: 100% !important;
+    height: 100% !important;
+    cursor: pointer;
+}
+
+body.dashboard .fnva-ticket-chart-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+}
+
+body.dashboard .fnva-ticket-chart-section {
+    min-width: 0;
+    padding: 16px 14px 8px;
+}
+
+body.dashboard .fnva-ticket-chart-section+.fnva-ticket-chart-section {
+    border-left: 1px solid #eceef2;
+}
+
+body.dashboard .fnva-ticket-chart-title {
+    min-height: 36px;
+    margin: 0 8px;
+    color: #687083;
+    font-size: 11px;
+    font-weight: 720;
+    line-height: 1.45;
+    letter-spacing: .045em;
+    text-transform: uppercase;
+}
+
+body.dashboard .fnva-ticket-chart-section .fnva-donut-stage {
+    height: 270px;
+    padding: 8px;
+}
+
+/* Dense operational content */
+body.dashboard .finance-summary .home-summary>[class*="col-"] {
+    padding: 8px 18px 14px;
+}
+
+body.dashboard .finance-summary .home-summary>[class*="col-"]+[class*="col-"] {
+    border-left: 1px solid #eceef2;
+}
+
+body.dashboard .finance-summary .text-stats-wrapper a {
+    color: #565e6c !important;
+    font-size: 12px;
+}
+
+body.dashboard .finance-summary .text-stats-wrapper ._total {
+    min-width: 32px;
+    display: inline-block;
+    color: var(--fd-ink);
+    font-size: 17px;
+    font-variant-numeric: tabular-nums;
+}
+
+body.dashboard .todo-panel .todo>li {
+    padding: 11px 8px;
+    border-bottom: 1px solid #eceef2;
+    border-radius: 10px;
+    transition: background 160ms ease;
+}
+
+body.dashboard .todo-panel .todo>li:hover {
+    background: #f7f8fa;
+}
+
+body.dashboard .table>thead>tr>th {
+    padding-top: 11px;
+    padding-bottom: 11px;
+    color: #747c8a !important;
+    background: #f7f8fa !important;
+    border-bottom: 1px solid #e7e9ee !important;
+    font-size: 10px !important;
+    letter-spacing: .07em !important;
+}
+
+body.dashboard .table>tbody>tr>td {
+    padding-top: 12px;
+    padding-bottom: 12px;
+    border-color: #eef0f3 !important;
+}
+
+/* Screen-options control lives outside .content, so it must not depend on
+   .content-scoped tokens. Dock it to the top-right, flush under the header. */
+body.dashboard .screen-options-btn {
+    position: absolute;
+    top: 0;
+    right: 24px;
+    left: auto;
+    z-index: 99;
+    min-height: 34px;
+    display: inline-flex;
+    align-items: center;
+    margin: 0;
+    padding: 8px 14px;
+    color: #fff;
+    background: #101216;
+    border: 0;
+    border-radius: 0 0 12px 12px;
+    box-shadow: 0 10px 24px rgba(16, 18, 22, .18);
+    font-size: 12px;
+    font-weight: 650;
+    cursor: pointer;
+    transition: background 160ms ease, box-shadow 160ms ease;
+}
+
+[dir="rtl"] body.dashboard .screen-options-btn {
+    right: auto;
+    left: 24px;
+}
+
+body.dashboard .screen-options-btn:hover,
+body.dashboard .screen-options-btn:focus-visible {
+    background: #ed1c24;
+    box-shadow: 0 12px 28px rgba(237, 28, 36, .28);
+}
+
+body.dashboard .screen-options-area {
+    margin-bottom: 8px;
+    padding: 44px 24px 18px;
+    color: #20242c;
+    background: #fff;
+    border: 1px solid #e7e9ee;
+    border-radius: 16px;
+    box-shadow: 0 1px 2px rgba(16, 18, 22, .04), 0 16px 38px rgba(16, 18, 22, .07);
+}
+
+html[data-theme="dark"] body.dashboard .screen-options-btn {
+    color: #f6f7f9;
+    background: #1b1f26;
+    box-shadow: 0 10px 24px rgba(0, 0, 0, .3);
+}
+
+html[data-theme="dark"] body.dashboard .screen-options-btn:hover,
+html[data-theme="dark"] body.dashboard .screen-options-btn:focus-visible {
+    background: #ed1c24;
+}
+
+/* Dark theme */
+html[data-theme="dark"] body.dashboard #wrapper .content {
+    --fd-ink: #f6f7f9;
+    --fd-copy: #d7dbe2;
+    --fd-muted: #959daa;
+    --fd-line: #2b3038;
+    --fd-soft: #171a20;
+    --fd-card: #15181e;
+    --fd-shadow: 0 16px 38px rgba(0, 0, 0, .22);
+    --fd-shadow-hover: 0 24px 54px rgba(0, 0, 0, .32);
+    background:
+        radial-gradient(circle at 92% 0, rgba(237, 28, 36, .1), transparent 28rem),
+        #0f1115;
+}
+
+html[data-theme="dark"] body.dashboard .fnva-actions,
+html[data-theme="dark"] body.dashboard .top_stats_wrapper,
+html[data-theme="dark"] body.dashboard .widget-dragger,
+html[data-theme="dark"] body.dashboard .screen-options-area {
+    background: #15181e !important;
+    border-color: #292e38 !important;
+}
+
+html[data-theme="dark"] body.dashboard .screen-options-area,
+html[data-theme="dark"] body.dashboard .screen-options-area label,
+html[data-theme="dark"] body.dashboard .screen-options-area h4 {
+    color: #d7dbe2 !important;
+}
+
+html[data-theme="dark"] body.dashboard .fnva-action,
+html[data-theme="dark"] body.dashboard .todo-panel .todo>li:hover,
+html[data-theme="dark"] body.dashboard .table>thead>tr>th {
+    color: #d5d9e0 !important;
+    background: #1b1f26 !important;
+    border-color: #2b3038 !important;
+}
+
+html[data-theme="dark"] body.dashboard .panel_s,
+html[data-theme="dark"] body.dashboard .panel_s>.panel-body {
+    background: #15181e !important;
+    border-color: #292e38 !important;
+}
+
+html[data-theme="dark"] body.dashboard .panel_s hr,
+html[data-theme="dark"] body.dashboard .fnva-chart-header,
+html[data-theme="dark"] body.dashboard .fnva-ticket-chart-section+.fnva-ticket-chart-section,
+html[data-theme="dark"] body.dashboard .finance-summary .home-summary>[class*="col-"]+[class*="col-"] {
+    border-color: #292e38 !important;
+}
+
+html[data-theme="dark"] body.dashboard .top_stats_wrapper .tw-font-semibold,
+html[data-theme="dark"] body.dashboard .fnva-chart-heading,
+html[data-theme="dark"] body.dashboard .panel_s p.tw-font-semibold,
+html[data-theme="dark"] body.dashboard .finance-summary .text-stats-wrapper ._total {
+    color: #f6f7f9 !important;
+}
+
+html[data-theme="dark"] body.dashboard .progress {
+    background: #292e38 !important;
+}
+
+/* Responsive */
+@media (max-width: 1199px) {
+    body.dashboard .fnva-ticket-chart-grid {
+        grid-template-columns: 1fr;
+    }
+
+    body.dashboard .fnva-ticket-chart-section+.fnva-ticket-chart-section {
+        border-top: 1px solid #eceef2;
+        border-left: 0;
+    }
+}
+
+@media (max-width: 768px) {
+
+    /* The options pill tucks onto the top-right corner of the first card. */
+    body.dashboard #wrapper .content {
+        padding: 16px 12px 28px;
+    }
+
+    body.dashboard .widget-dragger {
+        display: none !important;
+    }
+
+    body.dashboard .fnva-actions {
+        align-items: stretch !important;
+        padding: 12px !important;
+    }
+
+    body.dashboard .fnva-actions::before {
+        display: none;
+    }
+
+    body.dashboard .fnva-actions-label {
+        display: block;
+        flex: 0 0 auto;
+        align-self: flex-start;
+        width: max-content;
+        max-width: 55%;
+        margin-bottom: 4px;
+    }
+
+    body.dashboard .fnva-actions-list {
+        flex-basis: 100%;
+    }
+
+    body.dashboard .fnva-actions-list {
+        width: 100%;
+        display: grid !important;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px !important;
+    }
+
+    body.dashboard .fnva-action {
+        justify-content: center;
+        padding: 11px 12px !important;
+    }
+
+    body.dashboard .panel_s>.panel-body {
+        padding: 16px !important;
+    }
+
+    body.dashboard .fnva-chart-panel>.panel-body {
+        padding: 0 !important;
+    }
+
+    body.dashboard .fnva-donut-stage {
+        height: 280px;
+    }
+
+    /* Subtle, compact pill docked to the top-right; no dark overlay. */
+    body.dashboard .screen-options-btn {
+        top: 8px;
+        right: 12px;
+        min-height: 30px;
+        margin: 0;
+        padding: 6px 13px;
+        color: #3a4048 !important;
+        background: #eceef2 !important;
+        border-radius: 999px;
+        box-shadow: 0 4px 12px rgba(16, 18, 22, .12);
+        font-size: 11px;
+    }
+
+    [dir="rtl"] body.dashboard .screen-options-btn {
+        right: auto;
+        left: 12px;
+    }
+
+    body.dashboard .screen-options-btn svg {
+        width: 15px !important;
+        height: 15px !important;
+    }
+
+    html[data-theme="dark"] body.dashboard .screen-options-btn {
+        color: #d7dbe2 !important;
+        background: #1b1f26 !important;
+    }
+
+    body.dashboard .screen-options-area {
+        margin-top: 8px;
+    }
+}
+
+@media (max-width: 480px) {
+    body.dashboard .top_stats_wrapper {
+        min-height: 104px;
+    }
+
+    body.dashboard .fnva-donut-stage,
+    body.dashboard .fnva-ticket-chart-section .fnva-donut-stage {
+        height: 250px;
+        padding: 10px 4px;
+    }
+
+    body.dashboard .fnva-chart-header {
+        padding-right: 16px;
+        padding-left: 16px;
+    }
+}
+
+@media (max-width: 360px) {
+    body.dashboard .fnva-actions-list {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    body.dashboard .panel_s,
+    body.dashboard .fnva-action,
+    body.dashboard .widget-dragger {
+        transition: none !important;
+        transform: none !important;
+    }
+}
+
+/* Enforce the bundled Inter face over the retired inline Fira declaration. */
+body.dashboard #wrapper .content,
+body.dashboard #wrapper .content h1,
+body.dashboard #wrapper .content h2,
+body.dashboard #wrapper .content h3,
+body.dashboard #wrapper .content h4,
+body.dashboard #wrapper .content h5,
+body.dashboard #wrapper .content button,
+body.dashboard #wrapper .content input,
+body.dashboard #wrapper .content select {
+    font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif !important;
+}
+
+
+/* Adaptive, non-scrolling quick-action grid for phone and tablet layouts. */
+@media (max-width: 1199px) {
+    body.dashboard .fnva-actions {
+        gap: 8px !important;
+        padding: 10px !important;
+    }
+
+    body.dashboard .fnva-actions-list {
+        width: 100%;
+        display: grid !important;
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+        gap: clamp(6px, 0.8vw, 9px) !important;
+        padding: 1px;
+        overflow: visible;
+    }
+
+    body.dashboard .fnva-action {
+        width: 100%;
+        height: 100%;
+        min-width: 0;
+        min-height: 40px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 5px;
+        padding: 7px clamp(6px, 0.8vw, 10px) !important;
+        overflow: visible;
+        border-radius: 10px !important;
+        font-size: 11px !important;
+        line-height: 1.2;
+        text-align: center;
+        white-space: normal;
+    }
+
+    body.dashboard .fnva-action .fnva-action-icon {
+        width: 14px !important;
+        height: 14px !important;
+        flex: 0 0 14px;
+    }
+
+    body.dashboard .fnva-action-label {
+        min-width: 0;
+        max-width: 100%;
+        display: block;
+        overflow: visible;
+        line-height: 1.15;
+        text-align: center;
+        white-space: normal;
+        overflow-wrap: normal;
+        word-break: normal;
+        hyphens: none;
+    }
+}
+
+/* Narrow tablets: three balanced actions, then two on the next row. */
+@media (min-width: 481px) and (max-width: 991px) {
+    body.dashboard .fnva-actions-list {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+/* Standard phones: two wide primary actions, then three compact actions. */
+@media (min-width: 361px) and (max-width: 480px) {
+    body.dashboard .fnva-actions {
+        padding: 10px 8px !important;
+    }
+
+    body.dashboard .fnva-actions-list {
+        grid-template-columns: repeat(6, minmax(0, 1fr));
+        gap: 7px 6px !important;
+        padding: 0;
+    }
+
+    body.dashboard .fnva-action {
+        min-height: 38px;
+        gap: 4px;
+        padding: 6px 5px !important;
+        font-size: 10.5px !important;
+    }
+
+    body.dashboard .fnva-action:nth-child(-n+2) {
+        grid-column: span 3;
+    }
+
+    body.dashboard .fnva-action:nth-child(n+3) {
+        grid-column: span 2;
+    }
+
+    body.dashboard .fnva-action .fnva-action-icon {
+        width: 13px !important;
+        height: 13px !important;
+        flex-basis: 13px;
+    }
+}
+
+/* Narrow phones: readable two-column layout, with the final action aligned left. */
+@media (max-width: 360px) {
+    body.dashboard .fnva-actions {
+        padding: 10px 8px !important;
+    }
+
+    body.dashboard .fnva-actions-list {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 7px !important;
+        padding: 0;
+    }
+
+    body.dashboard .fnva-action {
+        min-height: 38px;
+        gap: 4px;
+        padding: 6px 5px !important;
+        font-size: 10.5px !important;
+    }
+
+    body.dashboard .fnva-action .fnva-action-icon {
+        width: 13px !important;
+        height: 13px !important;
+        flex-basis: 13px;
+    }
+}

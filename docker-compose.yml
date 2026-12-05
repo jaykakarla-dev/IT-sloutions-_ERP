@@ -1,0 +1,36 @@
+# Dokploy "Compose" deployment: Falconova Sales CRM (app only).
+# The app connects to the existing Dokploy MANAGED MySQL service via its
+# internal host (set APP_DB_HOSTNAME in Dokploy > Environment). Dokploy places
+# compose services on the shared network, so the managed DB hostname resolves.
+# Secrets come from Dokploy > Environment (see .env.example) - nothing hardcoded.
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    restart: unless-stopped
+    environment:
+      # Non-secret defaults are baked in so only APP_DB_PASSWORD must be set in
+      # Dokploy > Environment. Override any of these there if they change.
+      APP_BASE_URL: ${APP_BASE_URL:-https://sales.falconova.com/}
+      CI_ENV: ${CI_ENV:-production}
+      APP_ENC_KEY: ${APP_ENC_KEY:?set APP_ENC_KEY in the deployment environment}
+      APP_DB_HOSTNAME: ${APP_DB_HOSTNAME:-falconova-sales-database-erfe7c}
+      APP_DB_USERNAME: ${APP_DB_USERNAME:-sales_falconova2026}
+      APP_DB_PASSWORD: ${APP_DB_PASSWORD:?set APP_DB_PASSWORD in Dokploy env}
+      APP_DB_NAME: ${APP_DB_NAME:-sales_falconova2026}
+      APP_DB_CHARSET: ${APP_DB_CHARSET:-utf8mb4}
+      APP_DB_COLLATION: ${APP_DB_COLLATION:-utf8mb4_unicode_ci}
+      APP_DB_SAVE_QUERIES: ${APP_DB_SAVE_QUERIES:-false}
+      SESS_DRIVER: ${SESS_DRIVER:-files}
+      APP_SESSION_COOKIE_SAME_SITE: ${APP_SESSION_COOKIE_SAME_SITE:-Lax}
+      APP_CSRF_PROTECTION: ${APP_CSRF_PROTECTION:-true}
+    volumes:
+      - app_uploads:/var/www/html/uploads
+      - app_temp:/var/www/html/temp
+    expose:
+      - "80"
+
+volumes:
+  app_uploads:
+  app_temp:
