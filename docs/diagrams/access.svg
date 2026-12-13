@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="425" viewBox="0 0 960 425" role="img" aria-labelledby="title desc">
+<title id="title">Falconova Sales · What can each person see?</title><desc id="desc">The public demo uses a sample visitor. A private installation separates staff permissions from customer contact access.</desc>
+<g font-family="Arial, Helvetica, sans-serif">
+<rect x="1" y="1" width="958" height="423" rx="18" fill="#f5f8fc" stroke="#d9e1ea" stroke-width="1.5"/>
+<rect x="28" y="26" width="6" height="51" rx="3" fill="#ad253e" stroke="none" stroke-width="1.5"/>
+<text x="49" y="41" fill="#ad253e" font-size="15" font-weight="700">FALCONOVA SALES     /     ACCESS</text>
+<text x="48" y="74" fill="#12253b" font-size="27" font-weight="700">What can each person see?</text>
+<rect x="28" y="101" width="290" height="79" rx="12" fill="#13273e" stroke="none" stroke-width="1.5"/>
+<text x="46" y="132" fill="white" font-size="21" font-weight="700">Visitor</text>
+<text x="46" y="160" fill="#ccdfef" font-size="18" font-weight="400">Open demo</text>
+<path d="M173 181 v25 m-6 -6 l6 6 6 -6" stroke="#ad253e" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="28" y="212" width="290" height="137" rx="12" fill="white" stroke="#d0dbe9" stroke-width="1.5"/>
+<text x="44" y="243" fill="#ad253e" font-size="19" font-weight="700">Hosted sandbox</text>
+<text x="44" y="271" fill="#42566b" font-size="18" font-weight="400">Try sample records</text>
+<text x="44" y="296" fill="#42566b" font-size="18" font-weight="400">and simulated settings.</text>
+<text x="44" y="321" fill="#42566b" font-size="18" font-weight="400">Changes can reset.</text>
+<rect x="335" y="101" width="290" height="79" rx="12" fill="#13273e" stroke="none" stroke-width="1.5"/>
+<text x="353" y="132" fill="white" font-size="21" font-weight="700">Staff member</text>
+<text x="353" y="160" fill="#ccdfef" font-size="18" font-weight="400">/admin</text>
+<path d="M480 181 v25 m-6 -6 l6 6 6 -6" stroke="#ad253e" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="335" y="212" width="290" height="137" rx="12" fill="white" stroke="#d0dbe9" stroke-width="1.5"/>
+<text x="351" y="243" fill="#ad253e" font-size="19" font-weight="700">Staff permissions</text>
+<text x="351" y="271" fill="#42566b" font-size="18" font-weight="400">Open permitted modules.</text>
+<text x="351" y="296" fill="#42566b" font-size="18" font-weight="400">Record ownership and</text>
+<text x="351" y="321" fill="#42566b" font-size="18" font-weight="400">assignment can limit access.</text>
+<rect x="642" y="101" width="290" height="79" rx="12" fill="#13273e" stroke="none" stroke-width="1.5"/>
+<text x="660" y="132" fill="white" font-size="21" font-weight="700">Customer contact</text>
+<text x="660" y="160" fill="#ccdfef" font-size="18" font-weight="400">/customer/login</text>
+<path d="M787 181 v25 m-6 -6 l6 6 6 -6" stroke="#ad253e" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="642" y="212" width="290" height="137" rx="12" fill="white" stroke="#d0dbe9" stroke-width="1.5"/>
+<text x="658" y="243" fill="#ad253e" font-size="19" font-weight="700">Contact permissions</text>
+<text x="658" y="271" fill="#42566b" font-size="18" font-weight="400">See the customer portal</text>
+<text x="658" y="296" fill="#42566b" font-size="18" font-weight="400">and shared documents</text>
+<text x="658" y="321" fill="#42566b" font-size="18" font-weight="400">for the linked account.</text>
+<rect x="28" y="366" width="904" height="39" rx="8" fill="#e0f2ec" stroke="none" stroke-width="1.5"/>
+<text x="46" y="392" fill="#006957" font-size="18" font-weight="700">Full administrator   /   Uses the staff sign-in and can review the system Activity Log.</text>
+</g></svg>

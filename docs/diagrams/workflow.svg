@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="310" viewBox="0 0 960 310" role="img" aria-labelledby="title desc">
+<title id="title">Falconova Sales · From an enquiry to an open balance</title><desc id="desc">Balance due  /  ₹30,000 billed − ₹12,000 received = ₹18,000 outstanding.</desc>
+<g font-family="Arial, Helvetica, sans-serif">
+<rect x="1" y="1" width="958" height="308" rx="18" fill="#f5f8fc" stroke="#d9e1ea" stroke-width="1.5"/>
+<rect x="28" y="26" width="6" height="51" rx="3" fill="#ac303d" stroke="none" stroke-width="1.5"/>
+<text x="49" y="41" font-size="15" font-weight="700" text-anchor="start" fill="#ac303d">FALCONOVA SALES</text>
+<text x="48" y="74" font-size="27" font-weight="700" text-anchor="start" fill="#14263c">From an enquiry to an open balance</text>
+<rect x="28" y="100" width="202" height="126" rx="12" fill="#ffffff" stroke="#cdd9e3" stroke-width="1.5"/>
+<rect x="41" y="113" width="36" height="25" rx="6" fill="#ffeaeb" stroke="none" stroke-width="1.5"/>
+<text x="59" y="131" font-size="15" font-weight="700" text-anchor="middle" fill="#ac303d">01</text>
+<text x="42" y="163" font-size="19" font-weight="700" text-anchor="start" fill="#14263c">Sales</text>
+<text x="42" y="188" font-size="17" font-weight="400" text-anchor="start" fill="#41546d">Qualify the lead</text>
+<text x="42" y="210" font-size="17" font-weight="400" text-anchor="start" fill="#41546d">and match a client</text>
+<path d="M236 164 h19 m-6 -6 l6 6 -6 6" fill="none" stroke="#ac303d" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="262" y="100" width="202" height="126" rx="12" fill="#ffffff" stroke="#cdd9e3" stroke-width="1.5"/>
+<rect x="275" y="113" width="36" height="25" rx="6" fill="#ffeaeb" stroke="none" stroke-width="1.5"/>
+<text x="293" y="131" font-size="15" font-weight="700" text-anchor="middle" fill="#ac303d">02</text>
+<text x="276" y="163" font-size="19" font-weight="700" text-anchor="start" fill="#14263c">Estimate</text>
+<text x="276" y="188" font-size="17" font-weight="400" text-anchor="start" fill="#41546d">Agree on scope</text>
+<text x="276" y="210" font-size="17" font-weight="400" text-anchor="start" fill="#41546d">and price</text>
+<path d="M470 164 h19 m-6 -6 l6 6 -6 6" fill="none" stroke="#ac303d" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="496" y="100" width="202" height="126" rx="12" fill="#ffffff" stroke="#cdd9e3" stroke-width="1.5"/>
+<rect x="509" y="113" width="36" height="25" rx="6" fill="#ffeaeb" stroke="none" stroke-width="1.5"/>
+<text x="527" y="131" font-size="15" font-weight="700" text-anchor="middle" fill="#ac303d">03</text>
+<text x="510" y="163" font-size="19" font-weight="700" text-anchor="start" fill="#14263c">Invoice</text>
+<text x="510" y="188" font-size="17" font-weight="400" text-anchor="start" fill="#41546d">Bill the customer</text>
+<text x="510" y="210" font-size="17" font-weight="400" text-anchor="start" fill="#41546d">for ₹30,000</text>
+<path d="M704 164 h19 m-6 -6 l6 6 -6 6" fill="none" stroke="#ac303d" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="730" y="100" width="202" height="126" rx="12" fill="#ffffff" stroke="#cdd9e3" stroke-width="1.5"/>
+<rect x="743" y="113" width="36" height="25" rx="6" fill="#ffeaeb" stroke="none" stroke-width="1.5"/>
+<text x="761" y="131" font-size="15" font-weight="700" text-anchor="middle" fill="#ac303d">04</text>
+<text x="744" y="163" font-size="19" font-weight="700" text-anchor="start" fill="#14263c">Payment</text>
+<text x="744" y="188" font-size="17" font-weight="400" text-anchor="start" fill="#41546d">Record ₹12,000</text>
+<text x="744" y="210" font-size="17" font-weight="400" text-anchor="start" fill="#41546d">and review dues</text>
+<rect x="28" y="242" width="904" height="46" rx="9" fill="#ffeaeb" stroke="none" stroke-width="1.5"/>
+<text x="46" y="271" font-size="18" font-weight="700" text-anchor="start" fill="#ac303d">Balance due  /  ₹30,000 billed − ₹12,000 received = ₹18,000 outstanding.</text>
+</g></svg>

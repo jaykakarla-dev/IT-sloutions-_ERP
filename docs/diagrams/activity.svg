@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="449" viewBox="0 0 960 449" role="img" aria-labelledby="title desc">
+<title id="title">Falconova Sales · Which record answers your question?</title><desc id="desc">Login history, activity timestamps and document views each answer a different question. A document view alone cannot identify a person.</desc>
+<g font-family="Arial, Helvetica, sans-serif">
+<rect x="1" y="1" width="958" height="447" rx="18" fill="#f5f8fc" stroke="#d9e1ea" stroke-width="1.5"/>
+<rect x="28" y="26" width="6" height="51" rx="3" fill="#ad253e" stroke="none" stroke-width="1.5"/>
+<text x="49" y="41" fill="#ad253e" font-size="15" font-weight="700">FALCONOVA SALES     /     ACTIVITY</text>
+<text x="48" y="74" fill="#12253b" font-size="27" font-weight="700">Which record answers your question?</text>
+<text x="33" y="119" fill="#42566b" font-size="15" font-weight="700">QUESTION</text>
+<text x="344" y="119" fill="#42566b" font-size="15" font-weight="700">WHERE TO LOOK</text>
+<text x="618" y="119" fill="#42566b" font-size="15" font-weight="700">WHAT IT TELLS YOU</text>
+<rect x="28" y="134" width="904" height="66" rx="9" fill="white" stroke="#d0dbe9" stroke-width="1.5"/>
+<text x="42" y="174" fill="#12253b" font-size="18" font-weight="700">Who signed in?</text>
+<path d="M309 167 h19 m-6 -6 l6 6 -6 6" stroke="#ad253e" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="344" y="174" fill="#ad253e" font-size="18" font-weight="700">Activity Log</text>
+<path d="M580 167 h19 m-6 -6 l6 6 -6 6" stroke="#ad253e" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="618" y="161" fill="#42566b" font-size="18" font-weight="400">Account ID and type,</text>
+<text x="618" y="184" fill="#42566b" font-size="18" font-weight="400">time and IP address</text>
+<rect x="28" y="208" width="904" height="66" rx="9" fill="white" stroke="#d0dbe9" stroke-width="1.5"/>
+<text x="42" y="248" fill="#12253b" font-size="18" font-weight="700">When was the last login?</text>
+<path d="M309 241 h19 m-6 -6 l6 6 -6 6" stroke="#ad253e" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="344" y="248" fill="#ad253e" font-size="18" font-weight="700">Staff or Contacts</text>
+<path d="M580 241 h19 m-6 -6 l6 6 -6 6" stroke="#ad253e" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="618" y="235" fill="#42566b" font-size="18" font-weight="400">Latest recorded sign-in</text>
+<text x="618" y="258" fill="#42566b" font-size="18" font-weight="400">for that account</text>
+<rect x="28" y="282" width="904" height="66" rx="9" fill="white" stroke="#d0dbe9" stroke-width="1.5"/>
+<text x="42" y="322" fill="#12253b" font-size="18" font-weight="700">When was staff active?</text>
+<path d="M309 315 h19 m-6 -6 l6 6 -6 6" stroke="#ad253e" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="344" y="322" fill="#ad253e" font-size="18" font-weight="700">Staff profile</text>
+<path d="M580 315 h19 m-6 -6 l6 6 -6 6" stroke="#ad253e" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="618" y="309" fill="#42566b" font-size="18" font-weight="400">Most recent activity</text>
+<text x="618" y="332" fill="#42566b" font-size="18" font-weight="400">on an admin request</text>
+<rect x="28" y="356" width="904" height="66" rx="9" fill="white" stroke="#d0dbe9" stroke-width="1.5"/>
+<text x="42" y="396" fill="#12253b" font-size="18" font-weight="700">Was the invoice opened?</text>
+<path d="M309 389 h19 m-6 -6 l6 6 -6 6" stroke="#ad253e" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="344" y="396" fill="#ad253e" font-size="18" font-weight="700">Views Tracking</text>
+<path d="M580 389 h19 m-6 -6 l6 6 -6 6" stroke="#ad253e" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="618" y="383" fill="#42566b" font-size="18" font-weight="400">View time and IP address.</text>
+<text x="618" y="406" fill="#42566b" font-size="18" font-weight="400">Reader identity is unknown.</text>
+</g></svg>
