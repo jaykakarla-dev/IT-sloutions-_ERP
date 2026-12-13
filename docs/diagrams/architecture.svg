@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="431" viewBox="0 0 960 431" role="img" aria-labelledby="title desc">
+<title id="title">Falconova Sales · From a request to a customer record</title><desc id="desc">The top row connects to the application layer, which accesses the services below.</desc>
+<g font-family="Arial, Helvetica, sans-serif">
+<rect x="1" y="1" width="958" height="429" rx="18" fill="#f5f8fc" stroke="#d9e1ea" stroke-width="1.5"/>
+<rect x="28" y="26" width="6" height="51" rx="3" fill="#ac303d" stroke="none" stroke-width="1.5"/>
+<text x="49" y="41" font-size="15" font-weight="700" text-anchor="start" fill="#ac303d">FALCONOVA SALES</text>
+<text x="48" y="74" font-size="27" font-weight="700" text-anchor="start" fill="#14263c">From a request to a customer record</text>
+<rect x="28" y="100" width="288" height="76" rx="12" fill="white" stroke="#cdd9e3" stroke-width="1.5"/>
+<text x="172" y="131" font-size="20" font-weight="700" text-anchor="middle" fill="#14263c">Staff workspace</text>
+<text x="172" y="156" font-size="17" font-weight="400" text-anchor="middle" fill="#425573">Browser or Android WebView</text>
+<path d="M172 177 v31" fill="none" stroke="#ac303d" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M167 202 l5 6 5 -6" fill="none" stroke="#ac303d" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="336" y="100" width="288" height="76" rx="12" fill="white" stroke="#cdd9e3" stroke-width="1.5"/>
+<text x="480" y="131" font-size="20" font-weight="700" text-anchor="middle" fill="#14263c">Customer portal</text>
+<text x="480" y="156" font-size="17" font-weight="400" text-anchor="middle" fill="#425573">Contact sign-in</text>
+<path d="M480 177 v31" fill="none" stroke="#ac303d" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M475 202 l5 6 5 -6" fill="none" stroke="#ac303d" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="644" y="100" width="288" height="76" rx="12" fill="white" stroke="#cdd9e3" stroke-width="1.5"/>
+<text x="788" y="131" font-size="20" font-weight="700" text-anchor="middle" fill="#14263c">Extensions</text>
+<text x="788" y="156" font-size="17" font-weight="400" text-anchor="middle" fill="#425573">Perfex modules and hooks</text>
+<path d="M788 177 v31" fill="none" stroke="#ac303d" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M783 202 l5 6 5 -6" fill="none" stroke="#ac303d" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="28" y="213" width="904" height="78" rx="12" fill="#13273e" stroke="none" stroke-width="1.5"/>
+<text x="480" y="245" font-size="22" font-weight="700" text-anchor="middle" fill="#ffffff">PHP 8.2 · CodeIgniter 3</text>
+<text x="480" y="272" font-size="18" font-weight="400" text-anchor="middle" fill="#d9e9f8">Controllers check access and call models and services</text>
+<path d="M249 292 v29" fill="none" stroke="#ac303d" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M244 315 l5 6 5 -6" fill="none" stroke="#ac303d" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="28" y="326" width="442" height="76" rx="12" fill="white" stroke="#cdd9e3" stroke-width="1.5"/>
+<text x="249" y="357" font-size="20" font-weight="700" text-anchor="middle" fill="#14263c">External MySQL / MariaDB</text>
+<text x="249" y="382" font-size="17" font-weight="400" text-anchor="middle" fill="#425573">Customers, invoices and payments</text>
+<path d="M711 292 v29" fill="none" stroke="#ac303d" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M706 315 l5 6 5 -6" fill="none" stroke="#ac303d" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="490" y="326" width="442" height="76" rx="12" fill="white" stroke="#cdd9e3" stroke-width="1.5"/>
+<text x="711" y="357" font-size="20" font-weight="700" text-anchor="middle" fill="#14263c">Persistent volumes</text>
+<text x="711" y="382" font-size="17" font-weight="400" text-anchor="middle" fill="#425573">Attachments and temporary files</text>
+</g></svg>
