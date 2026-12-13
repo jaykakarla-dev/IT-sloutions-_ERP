@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="463" viewBox="0 0 960 463" role="img" aria-labelledby="title desc">
+<title id="title">Falconova Sales · From a trial workspace to a team rollout</title><desc id="desc">Each stage has a verification step. These milestones are proposals, not release commitments.</desc>
+<g font-family="Arial, Helvetica, sans-serif">
+<rect x="1" y="1" width="958" height="461" rx="18" fill="#f5f8fc" stroke="#d9e1ea" stroke-width="1.5"/>
+<rect x="28" y="26" width="6" height="51" rx="3" fill="#ad253e" stroke="none" stroke-width="1.5"/>
+<text x="49" y="41" fill="#ad253e" font-size="15" font-weight="700">FALCONOVA SALES     /     PROPOSED ROADMAP</text>
+<text x="48" y="74" fill="#12253b" font-size="27" font-weight="700">From a trial workspace to a team rollout</text>
+<rect x="28" y="101" width="440" height="160" rx="12" fill="white" stroke="#d0dbe9" stroke-width="1.5"/>
+<rect x="44" y="116" width="35" height="30" rx="7" fill="#ffeaeb" stroke="none" stroke-width="1.5"/>
+<text x="51" y="137" fill="#ad253e" font-size="16" font-weight="700">01</text>
+<text x="90" y="138" fill="#12253b" font-size="20" font-weight="700">Prepare a test installation</text>
+<text x="44" y="176" fill="#42566b" font-size="18" font-weight="400">Use licensed data structures and fictional</text>
+<text x="44" y="201" fill="#42566b" font-size="18" font-weight="400">contacts. Restore files and records together.</text>
+<path d="M46 232 l5 5 10 -12" stroke="#006957" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="71" y="238" fill="#006957" font-size="17" font-weight="700">Recovered invoice opens correctly</text>
+<rect x="492" y="101" width="440" height="160" rx="12" fill="white" stroke="#d0dbe9" stroke-width="1.5"/>
+<rect x="508" y="116" width="35" height="30" rx="7" fill="#ffeaeb" stroke="none" stroke-width="1.5"/>
+<text x="515" y="137" fill="#ad253e" font-size="16" font-weight="700">02</text>
+<text x="554" y="138" fill="#12253b" font-size="20" font-weight="700">Check role boundaries</text>
+<text x="508" y="176" fill="#42566b" font-size="18" font-weight="400">Compare a sales rep, an administrator and</text>
+<text x="508" y="201" fill="#42566b" font-size="18" font-weight="400">two unrelated customer accounts.</text>
+<path d="M510 232 l5 5 10 -12" stroke="#006957" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="535" y="238" fill="#006957" font-size="17" font-weight="700">Each sees only permitted records</text>
+<rect x="28" y="278" width="440" height="160" rx="12" fill="white" stroke="#d0dbe9" stroke-width="1.5"/>
+<rect x="44" y="293" width="35" height="30" rx="7" fill="#ffeaeb" stroke="none" stroke-width="1.5"/>
+<text x="51" y="314" fill="#ad253e" font-size="16" font-weight="700">03</text>
+<text x="90" y="315" fill="#12253b" font-size="20" font-weight="700">Reconcile the sales cycle</text>
+<text x="44" y="353" fill="#42566b" font-size="18" font-weight="400">Convert an estimate, record part payment</text>
+<text x="44" y="378" fill="#42566b" font-size="18" font-weight="400">and review the remaining balance.</text>
+<path d="M46 409 l5 5 10 -12" stroke="#006957" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="71" y="415" fill="#006957" font-size="17" font-weight="700">Invoice and report totals match</text>
+<rect x="492" y="278" width="440" height="160" rx="12" fill="white" stroke="#d0dbe9" stroke-width="1.5"/>
+<rect x="508" y="293" width="35" height="30" rx="7" fill="#ffeaeb" stroke="none" stroke-width="1.5"/>
+<text x="515" y="314" fill="#ad253e" font-size="16" font-weight="700">04</text>
+<text x="554" y="315" fill="#12253b" font-size="20" font-weight="700">Rehearse an upgrade</text>
+<text x="508" y="353" fill="#42566b" font-size="18" font-weight="400">Test extensions, session controls and</text>
+<text x="508" y="378" fill="#42566b" font-size="18" font-weight="400">backup recovery in staging.</text>
+<path d="M510 409 l5 5 10 -12" stroke="#006957" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="535" y="415" fill="#006957" font-size="17" font-weight="700">Restore and rollback both pass</text>
+</g></svg>
